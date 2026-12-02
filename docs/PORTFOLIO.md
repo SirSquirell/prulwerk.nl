@@ -12,12 +12,12 @@ hier dan met datum.
 Deze repo is publiek en Pages serveert ook dit bestand: geen namen van personen, en werk
 voor een ander staat hier zonder naam.
 
-| Project | Soort | Stand, 12 nov 2026 | Link heen | Link terug |
+| Project | Soort | Stand, 12 nov 2026 tenzij anders vermeld | Link heen | Link terug |
 |---|---|---|---|---|
 | Even Match | eigen | ONDER VOORWAARDEN: live nalopen | `evenmatch.prulwerk.nl` | footer, sinds 0.04.3 |
 | Asteria | eigen | ONDER VOORWAARDEN: live nalopen | `asteria.prulwerk.nl` | wordmark in de kop, ook in de handleiding |
 | Leto | eigen | ONDER VOORWAARDEN: live nalopen; blokkade op 11 nov opgeheven door Mathijs | `leto.prulwerk.nl`, knop naar de demo | wordmark in de kop en footer |
-| Prijswacht | eigen | ONDER VOORWAARDEN: live nalopen, en uiterlijk 27 nov 2026 opnieuw langs; blokkade op 11 nov opgeheven door Mathijs | `prijs.prulwerk.nl` (inlogscherm), knop Broncode | wordmark rechtsboven |
+| Prijswacht | eigen | ONDER VOORWAARDEN, 2 dec 2026: Worker en doelteksten nalopen, voorstel uiterlijk 16 dec; live nalopen; opnieuw langs uiterlijk 31 jan 2027; blokkade op 11 nov opgeheven door Mathijs | `prijs.prulwerk.nl` (inlogscherm), knop Broncode | wordmark rechtsboven |
 | Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
 | Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 2 dec 2026: beide "eerst"-voorwaarden afgevinkt; opnieuw langs zodra de app te downloaden is en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
 
@@ -25,6 +25,9 @@ De agent is drie keer langs geweest: twee keer op 11 november en één keer op 1
 na het nieuwe ontwerp (PW-13). Telkens op de repo's van de projecten. De live adressen
 waren vanuit de sessie niet bereikbaar, dus punt 1 en 2 zijn nergens live gezien.
 `tools/check.mjs` is door de bouwende sessie gedraaid en groen (punt 7).
+
+Op 2 december is hij een vierde keer langs Prijswacht geweest (PW-15), en heeft een losse
+agent Tokenburner 4000 getoetst. Die twee staan onder hun eigen kop.
 
 ## Derde ronde, 12 november: het nieuwe ontwerp
 
@@ -94,12 +97,40 @@ vindbaar maakt (punt 10).
   nog" zijn geschrapt; de kaart noemt geen winkels meer. In de schermafdruk staat een
   regel "laagst bij bol": die valt op elke breedte buiten de uitsnede (nagemeten door de
   bouwende sessie).
-- [ ] Uiterlijk 27 november 2026 opnieuw langs. De alinea zegt dat het oordeel over Black
-  Friday-kortingen nog komt en de schermafdruk telt af naar 27 november; daarna klopt geen
-  van beide.
-- Niet nagegaan: of de Worker nog verzamelt. "Volgt de prijs" staat in de tegenwoordige
-  tijd.
+- [x] Uiterlijk 27 november 2026 opnieuw langs: gebeurd op 2 december, vijf dagen te laat
+  (PW-15). De alinea zei dat het oordeel over Black Friday-kortingen nog kwam en de
+  schermafdruk telde af naar 27 november.
+
+Vierde ronde, 2 december 2026: ONDER VOORWAARDEN. De slotzin is nu "Meldingen en een
+oordeel over kortingen zijn er nog niet", en de schermafdruk is het lijstscherm van de
+echte frontend met een nagebootste API en voorbeeldprijzen, zonder aftelling: de app
+verbergt die zelf na 27 november. Door de agent nagelezen tegen de Prijswacht-repo
+(laatste commit 15 oktober): slotzin, alt-tekst en beeld beweren niets wat de repo niet
+waarmaakt. Wat openstaat zit niet in de wijziging.
+
+- [x] **Eerst:** het register bij de kaart en `tools/check.mjs` groen (punt 7). Door de
+  bouwende sessie gedraaid op de stand die naar `main` gaat. De kaart stond door een
+  tussentijdse commit één commit eerder op de sessiebranch dan dit register; ze gaan
+  samen naar `main`.
+- [x] Op aanwijzen van de agent staan de voorbeeldproducten op naam, zoals de echte API ze
+  teruggeeft. Die tweede opname heeft de agent niet gezien.
+- [x] De hoofdknop Broncode is door de agent op 2 december opgehaald: de repo is publiek.
+- [x] Punt 5: in beeld staan merk- en winkelnamen als voorbeeldregels. Zelfde soort gebruik
+  als in de vorige opname, geen bezwaar.
+- [ ] Nagaan of de Worker nog verzamelt (Mathijs; de agent stelt uiterlijk 16 december
+  2026 voor). "Volgt de prijs" staat in de tegenwoordige tijd en de schermafdruk toont een
+  verse "laatste prijs". Verzamelt hij niet meer, dan moet de kaart opnieuw langs.
+- [ ] De doelen rechtzetten (Mathijs, in de Prijswacht-repo; voorstel uiterlijk 16
+  december 2026): het inlogscherm en de README beloven nog meldingen en een oordeel rond
+  Black Friday, wat de kaart nu ontkent.
+- [ ] Opnieuw langs zodra meldingen of het oordeel er zijn, zodra Mathijs besluit dat ze
+  er niet komen (dan moet "nog" uit de slotzin), en uiterlijk 31 januari 2027.
 - [ ] Live nalopen (punt 1 en 2).
+- Opmerking van de agent, geen voorwaarde: "met voorbeeldprijzen" staat alleen in de
+  alt-tekst, net als bij Leto. Een ziende bezoeker ziet dat label niet.
+- Opmerking van de agent voor Mathijs, geen blokkade: de repo is sinds 15 oktober stil, de
+  README zegt "Nog in aanbouw", en Black Friday is voorbij zonder meldingen en oordeel. Of
+  dit nog onder "dingen die af zijn" hoort is zijn vraag bij de volgende ronde.
 
 ## Klantwerk: schoonmaak
 

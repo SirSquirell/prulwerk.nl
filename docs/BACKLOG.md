@@ -572,9 +572,10 @@ en de rest van de alinea blijven.
 - De schermafdruk is niet langer het ontwerp maar het lijstscherm van de echte frontend,
   lokaal geserveerd met een nagebootste API en de klok op 2 december. De app verbergt de
   aftelling zelf na 27 november, dus zo ziet de lijst er nu uit.
-- De voorbeeldproducten en prijzen komen uit het ontwerp in de Prijswacht-repo. Twee
-  dingen uit dat ontwerp zijn niet overgenomen: "laagst bij bol", omdat bol de checks
-  weigert, en de regel met een doelprijs, omdat die niet gebouwd is.
+- De voorbeeldproducten en prijzen komen uit het ontwerp in de Prijswacht-repo, op naam
+  gezet zoals de echte API ze teruggeeft. Twee dingen uit dat ontwerp zijn niet
+  overgenomen: "laagst bij bol", omdat bol de checks weigert, en de regel met een
+  doelprijs, omdat die niet gebouwd is.
 - Het script staat niet in deze repo: het hoort bij de Prijswacht-frontend en zou hier bij
   de eerste wijziging daar verouderen.
 
@@ -588,8 +589,9 @@ en de rest van de alinea blijven.
 **Test.** 2 december. `node tools/check.mjs`: tien regels `ok` en drie voor de statische
 bestanden, met zes kaarten. De schermafdruk is gerenderd op 390px breed en teruggelezen:
 de app toonde "4 items · 18 winkels", "laatste prijs 10:00" en vier producten, zonder
-aftelling en zonder consolefout. De kaart bekeken op 1280px. Het oordeel van de
-portfolio-manager staat in `docs/PORTFOLIO.md`.
+aftelling en zonder consolefout. De kaart bekeken op 1280px. Portfolio-manager, vierde
+ronde: ONDER VOORWAARDEN, de ene "eerst"-voorwaarde (register en check) is afgevinkt. Wat
+openstaat is voor Mathijs en staat in `docs/PORTFOLIO.md`.
 
 ---
 
