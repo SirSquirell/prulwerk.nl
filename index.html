@@ -68,7 +68,7 @@
 
   /* Gelden in beide modi: de middelste balk van het merkteken en de twee
      projectaccenten die geen lichte variant hebben. */
-  --mark-mid:#868686; --leto-accent:#B79CFF; --prijswacht-accent:#5B9DFF;
+  --mark-mid:#868686; --leto-accent:#B79CFF; --prijswacht-accent:#5B9DFF; --tokenburner-accent:#FFA51F;
 
   /* Donker is de basis. */
   --bg:var(--d-bg); --surface-2:var(--d-surface-2);
@@ -214,6 +214,7 @@ img{max-width:100%; display:block}
 .p-asteria{--stripe:var(--asteria-star)}
 .p-leto{--stripe:var(--leto-accent)}
 .p-prijswacht{--stripe:var(--prijswacht-accent)}
+.p-tokenburner{--stripe:var(--tokenburner-accent)}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference){
   .shot img{transition:transform .3s cubic-bezier(.16,1,.3,1)}
   .project:hover .shot img{transform:translateY(-6px)}
@@ -288,7 +289,7 @@ html.theme-anim .btn, html.theme-anim .tl{
   <section class="wrap hero rise d2">
     <h1>Kleine dingen<br>die <em>af</em> zijn.</h1>
     <!-- Het aantal is het aantal projecten hieronder. Komt er een bij, pas dit en de nummering aan. -->
-    <p>Vijf stuks, af genoeg om te delen. De rest staat op GitHub.</p>
+    <p>Zes stuks, af genoeg om te delen. De rest staat op GitHub.</p>
   </section>
 
   <section class="wrap rise d3" aria-label="Projecten">
@@ -398,6 +399,32 @@ html.theme-anim .btn, html.theme-anim .tl{
              width="600" height="840" loading="lazy"
              alt="De homepage van de site op een telefoon, zonder de naam van het bedrijf: een grote kop, een korte belofte, en een blok waarmee je een boeking begint met je postcode.">
       </div>
+    </article>
+    <article class="project p-tokenburner">
+      <div class="body">
+        <p class="eyebrow">06 — mac-app · nog niet te downloaden</p>
+        <h2><a href="https://tokenburner.prulwerk.nl/">
+          <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+            <rect x="6" y="6" width="500" height="500" rx="90" fill="#050505" stroke="var(--d-line)" stroke-width="12"/>
+            <rect x="240" y="112" width="32" height="48" fill="#FFA51F"/>
+            <rect x="144" y="176" width="224" height="176" fill="#F2F2F0"/>
+            <rect x="160" y="352" width="48" height="32" fill="#F2F2F0"/>
+            <rect x="304" y="352" width="48" height="32" fill="#F2F2F0"/>
+            <rect x="192" y="208" width="32" height="80" fill="#050505"/>
+            <rect x="288" y="208" width="32" height="80" fill="#050505"/>
+          </svg>
+          Tokenburner 4000
+        </a></h2>
+        <p class="lead">Een bureaumaatje voor je Mac, Grogg genaamd, dat in de hoek van je scherm meekijkt met je Claude-sessies. Werkt Claude, dan werkt hij. Wacht Claude op jou, dan laat hij dat merken, en bij een lange beurt wordt hij ongeduldig. Hij bewaart geen prompts, bestanden of antwoorden. De pagina is live, de app is nog niet te downloaden.</p>
+        <div class="actions">
+          <a class="btn" href="https://tokenburner.prulwerk.nl/">Bekijk Tokenburner 4000</a>
+        </div>
+      </div>
+      <a class="shot" href="https://tokenburner.prulwerk.nl/" tabindex="-1">
+        <img src="tokenburner.webp"
+             width="600" height="800" loading="lazy"
+             alt="De projectpagina in donkere modus, gescrold tot onder de kop: een korte alinea en een oranje knop, daaronder Grogg, een oranje voxelfiguurtje met twee ogen en een vlammetje op zijn kop, met de bediening in kleine letters eronder.">
+      </a>
     </article>
     </div>
   </section>

@@ -10,6 +10,7 @@ asteria.webp          schermafdruk voor de Asteria-kaart, 600px breed
 leto.webp             schermafdruk voor de Leto-kaart, 600px breed, demo op gegenereerde data
 prijswacht.webp       schermafdruk voor de Prijswacht-kaart, 600px breed, ontwerp met voorbeeldprijzen
 klantwerk.webp        schermafdruk voor de kaart Klantwerk: schoonmaak, 600px breed, zonder naam, regio en prijzen
+tokenburner.webp      schermafdruk voor de Tokenburner-kaart, 600px breed, bovenkant van de projectpagina in donker
 fonts/                Archivo 700 en 900, Instrument Sans (variabel) en JetBrains Mono 400, zelf gehost, latin-subset
 og.png                Open Graph-beeld, 1200x630, gerenderd met tools/make-og.mjs
 robots.txt            alles toegestaan, verwijst naar de sitemap
@@ -65,8 +66,8 @@ onder de tekst; een oneven laatste project krijgt de volle breedte als rij.
 
 Projecten houden hun eigen accent binnen hun eigen kaart, op twee plekken: in het
 merkteken en als streep van 4px boven de schermafdruk. Even Match cyaan `#00D9F5`,
-Asteria oranje `#F97038`, Leto paars `#B79CFF`, Prijswacht blauw `#5B9DFF`. Leto en
-Prijswacht hebben geen lichte variant: als tekst komen die kleuren niet voor, en in het
+Asteria oranje `#F97038`, Leto paars `#B79CFF`, Prijswacht blauw `#5B9DFF`, Tokenburner vuuroranje `#FFA51F`. Leto,
+Prijswacht en Tokenburner hebben geen lichte variant: als tekst komen die kleuren niet voor, en in het
 merkteken staan ze op hun eigen donkere vlak. Een kaart zonder eigen merk krijgt een
 streep in de labelkleur. De accenten staan los van het prulwerk-palet en gaan niet mee
 in een rebrand van de indexpagina.
@@ -133,6 +134,7 @@ Geen deploy-workflow; de root wordt rechtstreeks geserveerd.
 | `demo.asteria.prulwerk.nl` | `SirSquirell/Claudiclaude` |
 | `leto.prulwerk.nl` | `SirSquirell/leto.prulwerk.nl` (de extensie zelf staat in `SirSquirell/Trading212helper`, privé) |
 | `prijs.prulwerk.nl` | `SirSquirell/prijs.prulwerk.nl` (frontend in de root, Worker in `worker/`) |
+| `tokenburner.prulwerk.nl` | `SirSquirell/tokenburner.prulwerk.nl` |
 
 ### Wat je niet doet
 

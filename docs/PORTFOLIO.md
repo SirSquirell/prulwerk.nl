@@ -19,6 +19,7 @@ voor een ander staat hier zonder naam.
 | Leto | eigen | ONDER VOORWAARDEN: live nalopen; blokkade op 11 nov opgeheven door Mathijs | `leto.prulwerk.nl`, knop naar de demo | wordmark in de kop en footer |
 | Prijswacht | eigen | ONDER VOORWAARDEN: live nalopen, en uiterlijk 27 nov 2026 opnieuw langs; blokkade op 11 nov opgeheven door Mathijs | `prijs.prulwerk.nl` (inlogscherm), knop Broncode | wordmark rechtsboven |
 | Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
+| Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 2 dec 2026: beide "eerst"-voorwaarden afgevinkt; opnieuw langs zodra de app te downloaden is en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
 
 De agent is drie keer langs geweest: twee keer op 11 november en één keer op 12 november,
 na het nieuwe ontwerp (PW-13). Telkens op de repo's van de projecten. De live adressen
@@ -127,3 +128,41 @@ Tweede ronde: ONDER VOORWAARDEN. Kaart en werkmap zijn anoniem en de beweringen 
   een referentie en geen "ding dat af is". Wat hem zou redden is een demo onder een
   verzonnen naam en verzonnen tarieven als knop. Dat is de keuze van Mathijs.
 - Punt 5 rust op het besluit van Mathijs, niet op akkoord van de klant.
+
+## Tokenburner 4000
+
+Eerste ronde, 2 december 2026: ONDER VOORWAARDEN. Eigen werk. Het oordeel komt van een losse
+agent met de tekst van het agentbestand, omdat de bouwende sessie vanuit een andere repo
+draaide. Anders dan bij de eerdere rondes is dit adres vanuit de sessie wel opgehaald:
+HTTP 200, HTTPS afgedwongen, en de live bron was gelijk aan de lokale bron.
+
+- [x] **Eerst:** de zin "Hij leest geen prompts, bestanden of antwoorden" op de kaart was te
+  sterk: de app loopt de transcriptregels wel langs voor tellingen, en bewaart de inhoud
+  niet. De kaart en de projectpagina zeggen nu "bewaart" (punt 6). Door de bouwende sessie
+  aangepast in dezelfde commit; niet opnieuw door de agent nagelezen.
+- [x] **Eerst:** dit register staat in dezelfde commit als de kaart, en `tools/check.mjs` is
+  door de bouwende sessie gedraaid en groen (punt 7).
+- [x] Punt 1 en 2: de pagina opent zonder account, de demo's zijn gemarkeerd als demo, en
+  "Er is nog geen download" staat op de pagina en in de schermafdruk.
+- [x] "Nog niet te downloaden" staat in het label en in de slotzin. Zelfde besluit als bij
+  Leto.
+- [x] Punt 4 en 5: geen namen, werkgever, klant of merk van een ander op kaart, pagina of
+  schermafdruk.
+- [x] Link terug (punt 8): wordmark in de kop, knop onderaan en footer, alle drie naar
+  `https://prulwerk.nl/`. Geen banner of pop-up (punt 10); de pagina is niet noindex.
+- [ ] Opnieuw langs zodra de app te downloaden is: "nog niet te downloaden" klopt dan niet
+  meer.
+- [ ] Opnieuw langs voordat de app of een build ervan gedeeld wordt: de agent zag in de
+  bron van de app een onderdeel dat niet op een publieke pagina hoort. Op de pagina zit
+  het niet.
+- [ ] Uiterlijk 31 januari 2027 opnieuw langs. De pagina zegt "Stand: december 2026" en
+  toont een jaarstrip met geplande datums; die staan niet op de kaart maar wel op het doel.
+- Opmerking van de agent, geen voorwaarde: de pagina laadt lettertypen van Google Fonts,
+  terwijl deze site zelf host.
+- Opmerking van de agent, geen voorwaarde: een bezoeker kan er niets mee meenemen, het is
+  een etalage voor een app die er nog niet is. Dat is te verdedigen met de eerlijke
+  labels, maar het blijft de zwakste plek van de kaart (punt 3).
+- De agent beoordeelde een eerdere schermafdruk (600x1005); die is daarna vervangen door
+  een opname van dezelfde pagina van 600x800 waarop het figuurtje binnen de uitsnede valt.
+- De demo's en de animatie zijn door de bouwende sessie in een browser nagelopen op de
+  live site (https, lege console); niet door de agent.
