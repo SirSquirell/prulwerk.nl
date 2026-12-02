@@ -554,4 +554,43 @@ vijf `<article>`-blokken is leeg).
 
 ---
 
-Eerstvolgende vrije nummer: **PW-15**.
+## PW-15 Prijswacht na Black Friday
+
+**Status:** gebouwd
+
+**Waarom.** Het register zette de Prijswacht-kaart op "uiterlijk 27 november opnieuw
+langs": de alinea zei dat het oordeel over Black Friday-kortingen nog kwam, en de
+schermafdruk telde af naar 27 november. Op 2 december stond er nog "nog 50 dagen".
+
+**Scope.** De slotzin van de alinea, de alt-tekst en `prijswacht.webp`. Label, naam, links
+en de rest van de alinea blijven.
+
+**Besloten.**
+- De slotzin belooft niets meer: "Meldingen en een oordeel over kortingen zijn er nog
+  niet." De Prijswacht-repo is sinds 15 oktober niet gewijzigd; meldingen (fase 4) en het
+  oordeel (fase 5) zijn niet gebouwd, en of ze er komen is aan Mathijs.
+- De schermafdruk is niet langer het ontwerp maar het lijstscherm van de echte frontend,
+  lokaal geserveerd met een nagebootste API en de klok op 2 december. De app verbergt de
+  aftelling zelf na 27 november, dus zo ziet de lijst er nu uit.
+- De voorbeeldproducten en prijzen komen uit het ontwerp in de Prijswacht-repo. Twee
+  dingen uit dat ontwerp zijn niet overgenomen: "laagst bij bol", omdat bol de checks
+  weigert, en de regel met een doelprijs, omdat die niet gebouwd is.
+- Het script staat niet in deze repo: het hoort bij de Prijswacht-frontend en zou hier bij
+  de eerste wijziging daar verouderen.
+
+**Acceptatiecriteria.**
+- Op de kaart en in de schermafdruk staat geen datum en geen aftelling meer.
+- De alt-tekst zegt dat het voorbeeldprijzen zijn.
+- `node tools/check.mjs` groen.
+
+**Afhankelijkheden.** PW-12, PW-13.
+
+**Test.** 2 december. `node tools/check.mjs`: tien regels `ok` en drie voor de statische
+bestanden, met zes kaarten. De schermafdruk is gerenderd op 390px breed en teruggelezen:
+de app toonde "4 items · 18 winkels", "laatste prijs 10:00" en vier producten, zonder
+aftelling en zonder consolefout. De kaart bekeken op 1280px. Het oordeel van de
+portfolio-manager staat in `docs/PORTFOLIO.md`.
+
+---
+
+Eerstvolgende vrije nummer: **PW-16**.

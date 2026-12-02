@@ -8,7 +8,7 @@ index.html            alles: opmaak, tekst en script
 evenmatch.webp        schermafdruk voor de Even Match-kaart
 asteria.webp          schermafdruk voor de Asteria-kaart, 600px breed
 leto.webp             schermafdruk voor de Leto-kaart, 600px breed, demo op gegenereerde data
-prijswacht.webp       schermafdruk voor de Prijswacht-kaart, 600px breed, ontwerp met voorbeeldprijzen
+prijswacht.webp       schermafdruk voor de Prijswacht-kaart, 600px breed, het lijstscherm van de echte frontend met voorbeeldprijzen
 klantwerk.webp        schermafdruk voor de kaart Klantwerk: schoonmaak, 600px breed, zonder naam, regio en prijzen
 tokenburner.webp      schermafdruk voor de Tokenburner-kaart, 600px breed, bovenkant van de projectpagina in donker
 fonts/                Archivo 700 en 900, Instrument Sans (variabel) en JetBrains Mono 400, zelf gehost, latin-subset
