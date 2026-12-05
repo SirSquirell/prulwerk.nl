@@ -20,6 +20,7 @@ voor een ander staat hier zonder naam.
 | Prijswacht | eigen | ONDER VOORWAARDEN: live nalopen, en uiterlijk 27 nov 2026 opnieuw langs; blokkade op 11 nov opgeheven door Mathijs | `prijs.prulwerk.nl` (inlogscherm), knop Broncode | wordmark rechtsboven |
 | Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
 | Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 2 dec 2026: beide "eerst"-voorwaarden afgevinkt; opnieuw langs zodra de app te downloaden is en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
+| Notch PoC | eigen | BLOKKEREN als eigen kaart, 5 dec 2026; staat als één zin op de kaart van Tokenburner 4000 | `tokenburner.prulwerk.nl/#windows` | die van Tokenburner 4000 |
 
 De agent is drie keer langs geweest: twee keer op 11 november en één keer op 12 november,
 na het nieuwe ontwerp (PW-13). Telkens op de repo's van de projecten. De live adressen
@@ -166,3 +167,18 @@ HTTP 200, HTTPS afgedwongen, en de live bron was gelijk aan de lokale bron.
   een opname van dezelfde pagina van 600x800 waarop het figuurtje binnen de uitsnede valt.
 - De demo's en de animatie zijn door de bouwende sessie in een browser nagelopen op de
   live site (https, lege console); niet door de agent.
+
+## Notch PoC
+
+Eerste ronde, 5 december 2026: BLOKKEREN als eigen kaart (07). Losse agent met de tekst van
+het agentbestand. Niet ok op punt 2 en 3: een proof of concept die je niet kunt downloaden
+of proberen, met een kaart naar dezelfde pagina als kaart 06, voegt voor een vreemde niets
+toe. Opnieuw aankloppen kan met een build die een vreemde kan draaien en een eigen ingang.
+
+In plaats daarvan staat op de kaart van Tokenburner 4000 één zin: "Op Windows zit hij als
+proof of concept in een notch." De sectie `#windows` op tokenburner.prulwerk.nl valt onder
+het oordeel van Tokenburner 4000. De twee tekstfouten uit de ronde (paneel is Grogg óf
+media, en de Sint-staf in beeld) zijn daar hersteld.
+
+De zin op kaart 06 is op 5 december langs dezelfde losse agent geweest: TOELATEN. Punt 6 ok,
+punt 1 tot en met 5 en 7 tot en met 10 veranderen er niet door.
