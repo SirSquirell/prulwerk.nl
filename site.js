@@ -78,6 +78,7 @@
   // opts.animate: false = geen entree (voorbeeld, dat bij elke toets opnieuw bouwt).
   function tile(p, index, ratioClass, big, opts) {
     var art = el('article', 'tile' + (opts.animate === false ? '' : ' up'));
+    art.setAttribute('data-id', str(p.id));
     if (opts.animate !== false) art.style.setProperty('animation-delay', (0.14 + Math.min(index, 8) * 0.07).toFixed(2) + 's');
 
     var ph = el('div', 'ph ' + ratioClass);

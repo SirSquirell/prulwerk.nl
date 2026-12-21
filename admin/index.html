@@ -42,9 +42,13 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
 .melding:empty{display:none}
 .melding.fout-m{border-color:#A32A1B; background:#FBEAE7; color:#6E1A10}
 .melding.ok-m{border-color:var(--accent)}
+.melding.met-grogg{display:flex; align-items:center; gap:14px}
+.melding.met-grogg img{height:56px; width:auto; flex:none; animation:veer 400ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes veer{from{opacity:0; transform:scale(.9)}}
 .melding a{font-weight:700}
 .kaarten{display:flex; flex-direction:column; gap:20px; margin:0; padding:0; list-style:none}
 .kaart{border:1.5px solid var(--lijn); border-radius:22px; background:var(--wit); padding:22px 24px; display:flex; flex-direction:column; gap:18px}
+.kaart.weg{opacity:0; transform:scale(.97); pointer-events:none; transition:opacity 160ms var(--ease), transform 160ms var(--ease)}
 .kaartkop{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px}
 .kaartkop h3{overflow-wrap:anywhere}
 .velden{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 20px}
@@ -61,8 +65,11 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
 .balk{
   position:fixed; left:0; right:0; bottom:0; z-index:10; background:var(--tekst); color:var(--wit);
   padding:14px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 20px;
+  /* Verborgen met visibility, niet met hidden: dan animeert de uitgang en ziet een schermlezer hem toch als weg. */
+  opacity:0; transform:translateY(100%); visibility:hidden;
+  transition:opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s linear 200ms;
 }
-.balk[hidden]{display:none}
+.balk.zichtbaar{opacity:1; transform:none; visibility:visible; transition:opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s}
 .balk p{margin:0; font-weight:600}
 .balk .btn{border-color:var(--wit)}
 .balk .btn.primair{background:var(--wit); color:var(--tekst)}
@@ -88,7 +95,7 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
   <p class="melding" id="melding" role="status" aria-live="polite"></p>
   <main id="app"><p class="laden zacht">Laden…</p></main>
 </div>
-<div class="balk" id="balk" hidden>
+<div class="balk" id="balk">
   <p>Je hebt wijzigingen die nog niet zijn opgeslagen</p>
   <div class="rij" id="balkknoppen"></div>
 </div>
@@ -130,14 +137,97 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
   function api() { return function (u, i) { return window.fetch(u, i); }; }
 
-  function say(text, kind, link) {
+  // grogg: alleen na een geslaagde opslag; het beeld wordt dan nieuw gemaakt en veert in.
+  function say(text, kind, link, grogg) {
     clear(meldingEl);
-    meldingEl.className = 'melding' + (kind === 'fout' ? ' fout-m' : kind === 'ok' ? ' ok-m' : '');
-    if (text) meldingEl.appendChild(document.createTextNode(text));
+    meldingEl.className = 'melding' + (kind === 'fout' ? ' fout-m' : kind === 'ok' ? ' ok-m' : '') + (grogg ? ' met-grogg' : '');
+    var box = grogg ? h('span') : meldingEl;
+    if (grogg) meldingEl.appendChild(h('img', { src: '../grogg.webp', alt: '', width: 343, height: 264 }));
+    if (text) box.appendChild(document.createTextNode(text));
     if (link) {
-      meldingEl.appendChild(document.createTextNode(' '));
-      meldingEl.appendChild(h('a', { href: link.href, target: '_blank', rel: 'noopener', text: link.text }));
+      box.appendChild(document.createTextNode(' '));
+      box.appendChild(h('a', { href: link.href, target: '_blank', rel: 'noopener', text: link.text }));
     }
+    if (grogg) meldingEl.appendChild(box);
+  }
+
+  // ---- beweging: FLIP -------------------------------------------------------
+  // Alleen transform en opacity. Een kaart die verspringt, wordt eerst teruggezet naar waar hij
+  // stond en glijdt dan naar zijn plek. De eerste meting is de zichtbare plek, dus een tweede
+  // klik midden in een animatie begint waar de kaart op dat moment staat.
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cardGroup = { t: 0 }, tileGroup = { t: 0 };
+
+  function flipPlay(moves, group) {
+    var token = ++group.t;
+    if (!moves.length) return;
+    moves.forEach(function (m) {
+      m.el.style.transition = 'none';
+      m.el.style.transform = 'translate(' + m.dx + 'px,' + m.dy + 'px)';
+    });
+    void document.documentElement.offsetWidth;
+    requestAnimationFrame(function () {
+      if (token !== group.t) return; // een nieuwere beweging heeft het overgenomen
+      moves.forEach(function (m) {
+        m.el.style.transition = 'transform 220ms var(--ease)';
+        m.el.style.transform = '';
+      });
+    });
+  }
+
+  function cardEls() {
+    return Array.prototype.filter.call(state.list.children, function (el) { return el.classList.contains('kaart'); });
+  }
+
+  // mutate() wisselt de DOM en geeft eventueel een knop terug die focus houdt en in beeld moet blijven.
+  function flipCards(mutate) {
+    if (reduce.matches) { var k = mutate(); if (k) k.focus(); return; }
+    var before = cardEls();
+    var first = before.map(function (el) { return el.getBoundingClientRect().top; });
+    var keep = mutate();
+    cardGroup.t++; // laat een nog wachtende start van een eerdere beweging vervallen
+    var now = cardEls();
+    now.forEach(function (el) { el.style.transition = 'none'; el.style.transform = ''; });
+    if (keep) {
+      keep.focus({ preventScroll: true });
+      var r = keep.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight - 80) keep.scrollIntoView({ block: 'center' });
+    }
+    var moves = [];
+    before.forEach(function (el, n) {
+      if (!el.isConnected) return;
+      var dy = first[n] - el.getBoundingClientRect().top;
+      if (Math.abs(dy) > 0.5) moves.push({ el: el, dx: 0, dy: dy });
+    });
+    now.forEach(function (el) { el.style.transition = ''; });
+    flipPlay(moves, cardGroup);
+  }
+
+  // De tegels in het voorbeeld worden bij elke wijziging opnieuw gebouwd. Voor een wisseling van
+  // volgorde onthouden we waar ze stonden (op de pagina, niet in beeld) en laten ze daarheen terugglijden.
+  function captureTiles() {
+    if (reduce.matches) return null;
+    var m = {};
+    Array.prototype.forEach.call(state.prev.querySelectorAll('.tile[data-id]'), function (t) {
+      var r = t.getBoundingClientRect();
+      m[t.getAttribute('data-id')] = { x: r.left + window.pageXOffset, y: r.top + window.pageYOffset };
+    });
+    return m;
+  }
+  function playTiles(first) {
+    var moves = [];
+    Array.prototype.forEach.call(state.prev.querySelectorAll('.tile[data-id]'), function (t) {
+      var f = first[t.getAttribute('data-id')];
+      if (!f) return;
+      var r = t.getBoundingClientRect();
+      var dx = f.x - (r.left + window.pageXOffset), dy = f.y - (r.top + window.pageYOffset);
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) moves.push({ el: t, dx: dx, dy: dy });
+    });
+    flipPlay(moves, tileGroup);
+  }
+  function endFlip(e) {
+    if (e.propertyName === 'transform' && e.target.style.transition) e.target.style.transition = '';
   }
 
   // Een knop die eerst in de pagina om bevestiging vraagt, geen confirm().
@@ -176,7 +266,7 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
 
   function showLogin(errorText) {
     state = null;
-    balk.hidden = true;
+    balk.classList.remove('zichtbaar');
     clear(kopknoppen); clear(app);
     var tokenIn = h('input', { type: 'password', id: 'token', autocomplete: 'off', spellcheck: 'false', 'aria-describedby': 'tokenhulp' });
     var rem = h('input', { type: 'checkbox', id: 'onthoud' });
@@ -253,7 +343,7 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
     state = {
       token: token, base: { headSha: loaded.headSha, fileSha: loaded.fileSha },
       saved: L.normalizeSite(loaded.data), data: data,
-      pending: {}, urls: {}, imgErr: {}, newOnes: [], showAll: false, touched: {}, busy: false, cards: {}
+      pending: {}, urls: {}, imgErr: {}, newOnes: [], showAll: false, touched: {}, busy: false, cards: {}, leaving: [], tileFirst: null
     };
     clear(app); clear(kopknoppen);
     kopknoppen.appendChild(h('a', { class: 'btn klein', href: '../', text: 'Bekijk de site' }));
@@ -289,6 +379,7 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
 
     // projecten
     state.list = h('ol', { class: 'kaarten', 'aria-label': 'Projecten' });
+    state.list.addEventListener('transitionend', endFlip);
     var add = h('button', { type: 'button', class: 'btn primair', text: 'Project toevoegen' });
     add.addEventListener('click', addProject);
     app.appendChild(h('section', { class: 'vlak', 'aria-labelledby': 'h-pr' }, [
@@ -299,6 +390,7 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
     // voorbeeld
     state.prevKop = h('p', { class: 'kopje' });
     state.prev = h('div', { class: 'gal', id: 'voorbeeld' });
+    state.prev.addEventListener('transitionend', endFlip);
     app.appendChild(h('section', { class: 'vlak voorbeeld', 'aria-labelledby': 'h-vb' }, [
       h('h2', { id: 'h-vb', text: 'Voorbeeld' }),
       h('p', { class: 'zacht', text: 'Zo ziet de homepage eruit na het opslaan. De knoppen openen in een nieuw tabblad.' }),
@@ -397,39 +489,72 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
     return card;
   }
 
-  function renderList(focus) {
+  function renderList() {
+    state.leaving.forEach(function (el) { clearTimeout(el._t); });
+    state.leaving = [];
     clear(state.list);
     state.cards = {};
     state.data.projecten.forEach(function (p) { state.list.appendChild(buildCard(p)); });
-    if (!state.data.projecten.length) state.list.appendChild(h('li', { class: 'zacht', text: 'Nog geen projecten.' }));
+    updateEmpty();
     refresh();
-    if (focus) {
-      var c = state.cards[focus.k];
-      if (c) {
-        var target = c.refs[focus.which];
-        if (target && target.disabled) target = focus.which === 'up' ? c.refs.down : c.refs.up;
-        if (target && !target.disabled) target.focus();
-        else if (c.refs.fields.naam) c.refs.fields.naam.input.focus();
-      }
-    }
+  }
+
+  function updateEmpty() {
+    var has = state.list.querySelector('.kaart:not(.weg)'), empty = state.list.querySelector('.leeg');
+    if (!has && !empty) state.list.appendChild(h('li', { class: 'zacht leeg', text: 'Nog geen projecten.' }));
+    if (has && empty) empty.remove();
+  }
+
+  // Kaarten die aan het verdwijnen zijn (de uitgang duurt 160 ms) gaan weg zodra er iets anders gebeurt.
+  function settleLeaving() {
+    state.leaving.forEach(function (el) { clearTimeout(el._t); if (el.parentNode) el.parentNode.removeChild(el); });
+    state.leaving = [];
+    updateEmpty();
+  }
+
+  // De bestaande kaarten worden verplaatst, niet opnieuw gebouwd: zo blijft elke kaart dezelfde DOM-node
+  // en kan hij naar zijn nieuwe plek glijden.
+  function orderCards() {
+    state.data.projecten.forEach(function (q, n) {
+      var el = state.cards[q._k].el, at = state.list.children[n];
+      if (at !== el) state.list.insertBefore(el, at || null);
+    });
   }
 
   function move(p, dir, which) {
-    var i = idx(p);
-    state.data.projecten = L.moveProject(state.data.projecten, i, dir);
-    renderList({ k: p._k, which: which });
+    var c = state.cards[p._k];
+    state.data.projecten = L.moveProject(state.data.projecten, idx(p), dir);
+    state.tileFirst = captureTiles();
+    flipCards(function () {
+      settleLeaving();
+      orderCards();
+      refresh();
+      // De focus blijft op de knop; staat die nu uit (bovenaan of onderaan), dan op de andere.
+      var target = c.refs[which];
+      if (target.disabled) target = which === 'up' ? c.refs.down : c.refs.up;
+      return target.disabled ? c.refs.fields.naam.input : target;
+    });
     say('“' + (p.naam || 'Project') + '” staat nu op plek ' + (idx(p) + 1) + ' van ' + state.data.projecten.length + '.');
   }
 
   function removeProject(p) {
-    var i = idx(p), name = p.naam || 'Project';
+    var i = idx(p), name = p.naam || 'Project', c = state.cards[p._k];
     state.data.projecten.splice(i, 1);
     var ni = state.newOnes.indexOf(p); if (ni >= 0) state.newOnes.splice(ni, 1);
     discardPending(p.beeld);
-    renderList();
+    delete state.cards[p._k];
+    refresh();
     say('“' + name + '” is verwijderd. Het staat pas weg na het opslaan.');
     var next = state.data.projecten[Math.min(i, state.data.projecten.length - 1)];
     if (next && state.cards[next._k]) state.cards[next._k].refs.fields.naam.input.focus();
+    if (!c) { updateEmpty(); return; }
+    if (reduce.matches) { c.el.remove(); updateEmpty(); return; }
+    // Eerst 160 ms uitfaden, dan uit de DOM; de kaarten eronder schuiven daarbij omhoog.
+    c.el.style.transition = ''; c.el.style.transform = '';
+    c.el.setAttribute('inert', ''); c.el.setAttribute('aria-hidden', 'true');
+    c.el.classList.add('weg');
+    state.leaving.push(c.el);
+    c.el._t = setTimeout(function () { if (c.el.parentNode) flipCards(settleLeaving); }, 170);
   }
 
   function addProject() {
@@ -564,10 +689,11 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
       if (!state) return;
       S.renderKop(state.prevKop, state.data);
       S.renderGalerij(state.prev, state.data, { imageSrc: srcFor, preview: true, animate: false });
+      if (state.tileFirst) { var first = state.tileFirst; state.tileFirst = null; playTiles(first); }
     });
 
     var dirty = isDirty();
-    balk.hidden = !dirty && !state.busy;
+    balk.classList.toggle('zichtbaar', dirty || state.busy);
     state.saveBtn.disabled = state.busy;
   }
 
@@ -603,7 +729,7 @@ input[aria-invalid=true], textarea[aria-invalid=true]{border-color:#A32A1B; bord
       state.newOnes = [];
       state.busy = false; state.showAll = false;
       refresh();
-      say('Opgeslagen. Over ongeveer een minuut staat het live.', 'ok', { href: r.commitUrl, text: 'Bekijk de wijziging op GitHub' });
+      say('Opgeslagen. Over ongeveer een minuut staat het live.', 'ok', { href: r.commitUrl, text: 'Bekijk de wijziging op GitHub' }, true);
     }, function (e) {
       state.busy = false; refresh();
       if (e.kind === 'conflict') {
