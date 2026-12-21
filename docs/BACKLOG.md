@@ -568,8 +568,14 @@ PW-13 en PW-14.
   telefoon); entree, hover-zoom en `:active` met een `prefers-reduced-motion`-regel.
 - `content/site.json` als enige bron van de inhoud, `b` en `h` per beeld in dat bestand.
   Per project alleen beeld, naam, één regel, eventueel één statuswoord en hoogstens één knop.
-- Geen donkere modus. `fonts/`: Archivo 700, Instrument Sans en JetBrains Mono weg; Archivo
-  900 blijft omdat `tools/make-og.mjs` hem nodig heeft.
+- Geen donkere modus. `fonts/`: Archivo 700, Instrument Sans en JetBrains Mono weg. Archivo
+  900 bleef voor `tools/make-og.mjs`, maar is weg zodra `og.png` in de nieuwe stijl is gemaakt
+  (zie hieronder).
+- `og.png` opnieuw gemaakt met `tools/make-og.mjs`: 1200x630 op `#EAF4EE`, wordmark met `.nl` in
+  `#1F7A4D`, Grogg en een witte tekstballon met "Kleine dingen die af zijn." in Plus Jakarta
+  Sans. `fonts/archivo-900.woff2` is verwijderd, `og:image:alt` aangepast.
+- De vier teksten die de portfolio-manager op 21 december eiste (Leto, Tokenburner 4000,
+  Klantwerk, Prijswacht) staan in `content/site.json` en in de noscript-lijst.
 - `tools/check.mjs` aangepast: één font, geen thema's, tegels uit `site.json`, ook `/admin/`.
 - CLAUDE.md en README bijgewerkt.
 
@@ -580,7 +586,8 @@ PW-13 en PW-14.
 - De teksten zijn korter dan op de oude kaarten. Wat daarbij uit beeld verdween (bij Leto het
   voorbehoud over de API-voorwaarden, bij Tokenburner dat de app nog niet te downloaden is)
   is niet opnieuw beoordeeld door de portfolio-manager; zie `docs/PORTFOLIO.md`.
-- `og.png` is niet aangeraakt en staat nog in de oude stijl.
+- De portfolio-manager is op 21 december langs geweest; zie `docs/PORTFOLIO.md`. De branch mag
+  niet naar `main` zolang wijziging b voor Prijswacht open staat.
 
 **Acceptatiecriteria.**
 - `node tools/check.mjs` groen.
@@ -617,6 +624,11 @@ zonder code, en niet voor elke wijziging een sessie of een editor nodig hebben.
 - Opslaan: één commit op `main` via de Git Data API, zonder force. Is `site.json` intussen
   veranderd, dan een conflict met "Opnieuw laden".
 - `tools/test-admin.mjs`.
+- Beweging (alleen `transform` en `opacity`, `--ease`, weg bij `prefers-reduced-motion`): kaarten
+  en tegels in het voorbeeld schuiven bij omhoog en omlaag (FLIP, onderbreekbaar), een verwijderde
+  kaart faadt in 160 ms uit en de kaarten eronder schuiven omhoog, de balk met niet-opgeslagen
+  wijzigingen glijdt in en uit (klasse met `visibility`, geen `hidden`), en na een geslaagde
+  opslag veert Grogg (56px) in naast de melding.
 
 **Besloten.**
 - Een conflict wordt niet pas aan de PATCH gezien: de admin onthoudt bij het laden de kop van

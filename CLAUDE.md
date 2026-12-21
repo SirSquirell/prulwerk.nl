@@ -19,13 +19,13 @@ klantwerk.webp        schermafdruk voor de kaart Klantwerk: schoonmaak, 600px br
 tokenburner.webp      schermafdruk voor de Tokenburner-kaart, 600px breed
 <id>-<tijdstempel>.webp   beelden die de admin heeft geüpload, in de root
 grogg.webp            Grogg boven in de pagina, 343 x 264, transparant
-fonts/                Plus Jakarta Sans (variabel 200 tot 800, latin-subset) en Archivo 900 (alleen voor og.png)
-og.png                Open Graph-beeld, 1200x630, nog in de oude stijl (donker, lime); gerenderd met tools/make-og.mjs
+fonts/                Plus Jakarta Sans (variabel 200 tot 800, latin-subset)
+og.png                Open Graph-beeld, 1200x630, groene stijl: wordmark, Grogg en tekstballon; gerenderd met tools/make-og.mjs
 robots.txt            alles toegestaan behalve /admin/, verwijst naar de sitemap
 sitemap.xml           één URL; lastmod met de hand bij een inhoudelijke wijziging
 tools/check.mjs       meet overflow, console, externe hosts, font en afbeeldingsmaten in headless Chromium
 tools/test-admin.mjs  test de logica van de admin en site.js met nagebootste fetch, zonder dependencies
-tools/make-og.mjs     rendert og.png uit de zelfgehoste Archivo
+tools/make-og.mjs     rendert og.png uit Plus Jakarta Sans en grogg.webp
 docs/BACKLOG.md       genummerde stories, PW-01 en verder
 docs/PORTFOLIO.md     register: per project het oordeel van de portfolio-manager en de links heen en terug
 .claude/agents/portfolio-manager.md   de poortwachter zelf, read-only
@@ -58,8 +58,10 @@ Plus Jakarta Sans, zelf gehost (`fonts/plus-jakarta-sans.woff2`, `font-weight: 2
 `font-display: swap`); de pagina doet geen verzoek naar een andere host. Randen van
 invoervelden in de admin zijn donkerder (`#5F8A72`) omdat `#BFDCCB` geen 3:1 haalt.
 Beweging is subtiel (entree, hover-zoom alleen bij `(hover: hover)`, `:active` op knoppen)
-en valt weg bij `prefers-reduced-motion`. De favicons zijn de oude iconenset en bleven
-ongewijzigd; `og.png` ook, dat staat dus nog in de oude stijl.
+en valt weg bij `prefers-reduced-motion`. In de admin schuiven kaarten naar hun plek bij
+omhoog, omlaag en verwijderen (FLIP), glijdt de balk met niet-opgeslagen wijzigingen in en uit,
+en veert Grogg in na een geslaagde opslag; alleen `transform` en `opacity`. De favicons zijn de
+oude iconenset en bleven ongewijzigd. `og.png` is op 21 december opnieuw gemaakt in deze stijl.
 
 Bovenaan staat Grogg met een tekstballon met de kop. De projecten staan als fotogalerij met
 ritme (`planRows` in `site.js`): eerst twee naast elkaar (7 : 5, beeld 4:3 en 1:1), dan drie

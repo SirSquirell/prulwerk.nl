@@ -1,7 +1,8 @@
 // tools/make-og.mjs
 //
-// Rendert og.png (1200x630) uit de zelfgehoste Archivo en het merkpalet, zodat het
-// beeld bij een rebrand opnieuw te maken is. Geen projectbeelden erin: die wisselen.
+// Rendert og.png (1200x630) in de groene huisstijl: wordmark, Grogg en een tekstballon met de
+// kop, uit de zelfgehoste Plus Jakarta Sans en grogg.webp. Geen projectbeelden erin: die wisselen.
+// De kop hieronder staat los van content/site.json; wijzig je hem daar, pas hem dan ook hier aan.
 //
 //   NODE_PATH=$(npm root -g) node tools/make-og.mjs
 //
@@ -30,26 +31,41 @@ try {
 }
 
 // Als data-URI, want een pagina uit setContent mag geen file:// laden. Alleen in het geheugen.
-const font = 'data:font/woff2;base64,' + readFileSync(join(root, 'fonts', 'archivo-900.woff2')).toString('base64');
+const uri = (file, mime) => `data:${mime};base64,` + readFileSync(join(root, file)).toString('base64');
+const font = uri('fonts/plus-jakarta-sans.woff2', 'font/woff2');
+const grogg = uri('grogg.webp', 'image/webp');
+
+// Dezelfde vormtaal als de hero van de pagina: Grogg links, een witte tekstballon met de kop
+// rechts (rand 1,5px in de lijnkleur, radius 22px, staartje naar Grogg), alles 1,5 keer groter.
 const html = `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:Archivo;font-weight:900;src:url("${font}") format("woff2")}
-html,body{margin:0;width:1200px;height:630px;background:#050505;overflow:hidden}
-.t{position:absolute;left:80px;top:190px;font:900 150px/1 Archivo,sans-serif;letter-spacing:-.02em;color:#F2F2F0}
-.t span{color:#C9F531}
-p{position:absolute;left:84px;top:380px;width:900px;margin:0;font:900 34px/1.4 Archivo,sans-serif;color:#83837E}
-.bar{position:absolute;left:0;bottom:0;width:1200px;height:24px;background:#C9F531}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;src:url("${font}") format("woff2")}
+html,body{margin:0;width:1200px;height:630px;background:#EAF4EE;overflow:hidden;font-family:"Plus Jakarta Sans",sans-serif;color:#173F2D}
+.merk{position:absolute;left:80px;top:64px;font-size:40px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.merk span{color:#1F7A4D}
+.hero{position:absolute;left:80px;right:80px;top:150px;height:400px;display:flex;align-items:center;gap:36px}
+.hero img{width:343px;height:264px;flex:none;display:block;margin-top:70px}
+.bubble{position:relative;flex:1;display:flex}
+.bubble h1{margin:0;flex:1;padding:44px 52px 50px;border:2px solid #BFDCCB;border-radius:33px;background:#fff;font-size:80px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.bubble h1 span{color:#1F7A4D}
+.bubble svg{position:absolute;left:-23px;bottom:24px;overflow:visible}
 </style>
-<div class="t">prulwerk<span>.nl</span></div>
-<p>Kleine projecten van Mathijs. Wat af genoeg is om te delen staat hier.</p>
-<div class="bar"></div>`;
+<div class="merk">prulwerk<span>.nl</span></div>
+<div class="hero">
+  <img src="${grogg}" alt="">
+  <div class="bubble">
+    <h1>Kleine dingen die <span>af</span> zijn.</h1>
+    <svg width="24" height="33" viewBox="0 0 16 22" fill="none"><path d="M14.5 1.5 L1.5 11 L14.5 20.5" fill="#FFFFFF" stroke="#BFDCCB" stroke-width="1.33" stroke-linejoin="round"/><rect x="14.2" y="2.6" width="2.2" height="17.8" fill="#FFFFFF"/></svg>
+  </div>
+</div>`;
 
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM || undefined,
 });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 await page.setContent(html);
-await page.evaluate(() => document.fonts.load('900 150px Archivo'));
+await page.evaluate(() => document.fonts.load('700 80px "Plus Jakarta Sans"'));
 await page.evaluate(() => document.fonts.ready);
+await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
 await page.screenshot({ path: join(root, 'og.png'), type: 'png' });
 await browser.close();
 console.log('og.png geschreven');
