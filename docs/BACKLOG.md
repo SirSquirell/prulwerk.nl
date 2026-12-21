@@ -602,6 +602,14 @@ statische bestanden. Bekeken in headless Chromium op 375, 768 en 1360px. Niet ge
 pagina op een echte telefoon of in Safari, en de live adressen (niet bereikbaar vanuit de
 sessie). De portfolio-manager is niet als subagent langs geweest.
 
+Aanvulling, 21 december, na het onafhankelijke oordeel: `node tools/check.mjs` opnieuw groen (zelfde
+zeventien regels `ok`). De vier nieuwe teksten bekeken op 320, 375, 768 en 1360px: geen
+overloop of afbreking in pil, regel, naam of knop (de pil "nog geen download" staat op een regel;
+de regels van Leto en Prijswacht lopen over twee regels, binnen de tegel). Schermafdrukken van de
+homepage op 375 en 1360px bekeken. Nieuw `og.png` bekeken: niets afgesneden. Niet gedaan: echte
+telefoon of Safari, de live adressen. Het beeld van Prijswacht toont nog de aftelling en
+winkelnamen: wijziging b staat open in `docs/PORTFOLIO.md`.
+
 ---
 
 ## PW-16 Adminportaal
@@ -659,6 +667,18 @@ zonder code, en niet voor elke wijziging een sessie of een editor nodig hebben.
   browser slagen, is dus niet gezien. Ook niet getest: de vinkje-variant met `localStorage`,
   WebP-codering in Safari (de terugval op JPEG is niet doorlopen), slepen (niet gebouwd) en
   schermlezers. Eerste echte keer: sla een kleine tekstwijziging op en kijk naar de commit.
+
+Aanvulling, 21 december, beweging in de admin (Playwright met `api.github.com` nagebootst, geen
+echt token): `node tools/test-admin.mjs` 32 geslaagd. Omhoog: kaarten in beweging na de klik
+(transform met transition 220 ms), volgorde en nummering kloppen, geen inline stijl meer na
+afloop, focus blijft op de knop, het voorbeeld volgt de volgorde. Twee snelle klikken achter
+elkaar: elke kaart staat daarna op zijn plek, geen kaart kwijt of dubbel. Verwijderen: kaart faadt
+uit (opacity en scale, `inert`), na 170 ms uit de DOM, kaarten eronder schuiven. Balk: klasse
+`zichtbaar`, daarna `visibility: hidden` na de uitgang. Opslaan: Grogg 56px, veert in, niet bij
+laden. Met `prefers-reduced-motion: reduce`: geen inline beweging, geen animatie op Grogg,
+volgorde en verwijderen werken meteen. Console leeg. Schermafdrukken van de lijst, een kaart
+halverwege een wissel en de melding met Grogg bekeken. Niet getest: echte touchbediening,
+Safari, schermlezers, de balk-uitgang met een echte GitHub-respons.
 
 ---
 
