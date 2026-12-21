@@ -3,7 +3,7 @@
  * De weergave van de galerij, gedeeld door index.html en admin/index.html, zodat het
  * voorbeeld in de admin en de echte pagina niet uit elkaar lopen. De inhoud komt uit
  * content/site.json. Alle tekst gaat via textContent en setAttribute, nooit via
- * innerHTML: site.json wordt door de admin geschreven en is dus invoer.
+ * HTML-parsing van tekst: site.json wordt door de admin geschreven en is dus invoer.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
