@@ -1,12 +1,12 @@
 // tools/check.mjs
 //
-// Meet de indexpagina in een headless Chromium, op 320, 375, 768, 1024 en 1600px,
-// in licht en donker: geen horizontale overflow, lege console, geen mislukt of
-// extern verzoek, de vier zelfgehoste fonts geladen en niets anders, elke afbeelding
-// met width en height gelijk aan de echte maten, het aantal in de hero en de
-// nummering gelijk aan het aantal projecten, en robots.txt, sitemap.xml en og.png
-// die een 200 geven. Draai dit na elke wijziging aan opmaak, kaarten of
-// afbeeldingen:
+// Meet de indexpagina en het adminportaal (inlogscherm) in een headless Chromium, op
+// 320, 375, 768, 1024 en 1600px: geen horizontale overflow, lege console, geen
+// mislukt of extern verzoek, Plus Jakarta Sans geladen en niets anders, elke afbeelding
+// met width en height gelijk aan de echte maten, op de index evenveel tegels als
+// projecten in content/site.json, en robots.txt, sitemap.xml, og.png, site.js,
+// site.css en content/site.json die een 200 geven. Draai dit na elke wijziging aan
+// opmaak, projecten of afbeeldingen:
 //
 //   NODE_PATH=$(npm root -g) node tools/check.mjs
 //
@@ -25,16 +25,18 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, extname, normalize } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PAGES = ['/'];
+const PAGES = ['/', '/admin/'];
 const WIDTHS = [320, 375, 768, 1024, 1600];
-const THEMES = ['light', 'dark'];
-const STATIC = ['/robots.txt', '/sitemap.xml', '/og.png'];
-const COUNT = ['', 'Eén', 'Twee', 'Drie', 'Vier', 'Vijf', 'Zes', 'Zeven', 'Acht', 'Negen', 'Tien', 'Elf', 'Twaalf'];
-const FONTS = ['Archivo 700', 'Archivo 900', 'Instrument Sans 400 700', 'JetBrains Mono 400'];
+const STATIC = ['/robots.txt', '/sitemap.xml', '/og.png', '/site.js', '/site.css', '/content/site.json', '/admin/logic.js'];
+const FONTS = ['Plus Jakarta Sans 200 800'];
+const PROJECTS = JSON.parse(await readFile(join(root, 'content', 'site.json'), 'utf8')).projecten.length;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.woff2': 'font/woff2',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
@@ -81,17 +83,17 @@ let failures = 0;
 const fail = (msg) => { failures++; console.log('FOUT ' + msg); };
 
 for (const path of PAGES) {
-  for (const theme of THEMES) {
+  {
     for (const width of WIDTHS) {
-      const label = `${path} ${theme.padEnd(5)} ${String(width).padStart(4)}px`;
+      const label = `${path.padEnd(8)} ${String(width).padStart(4)}px`;
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const problems = [];
       page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(`console ${m.type()}: ${m.text()}`); });
       page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
       page.on('requestfailed', (r) => problems.push(`mislukt verzoek: ${r.url()}`));
       page.on('request', (r) => { if (!r.url().startsWith(base)) problems.push(`extern verzoek: ${r.url()}`); });
-      await page.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch {} }, theme);
       await page.goto(base + path, { waitUntil: 'load' });
+      if (path === '/') await page.waitForSelector('article.tile');
       await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })));
       const r = await page.evaluate(async () => {
         await document.fonts.ready;
@@ -99,9 +101,7 @@ for (const path of PAGES) {
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
           fonts: [...document.fonts].map((f) => `${f.family.replace(/"/g, '')} ${f.weight} ${f.status}`),
-          projects: document.querySelectorAll('article.project').length,
-          numbers: [...document.querySelectorAll('article.project .eyebrow')].map((e) => e.textContent.trim().slice(0, 2)),
-          hero: document.querySelector('.hero p').textContent.trim(),
+          tiles: document.querySelectorAll('article.tile').length,
           images: [...document.images].map((i) => ({
             src: i.getAttribute('src'),
             ok: i.complete && i.naturalWidth === +i.getAttribute('width') && i.naturalHeight === +i.getAttribute('height'),
@@ -126,11 +126,7 @@ for (const path of PAGES) {
       for (const want of FONTS) if (!names.includes(want)) problems.push(`font niet geladen: ${want}`);
       for (const f of r.fonts) if (!FONTS.some((w) => f.startsWith(w + ' ')) ) problems.push(`onverwachte font: ${f}`);
             for (const i of r.images) if (!i.ok) problems.push(`afbeelding ${i.src}: echt ${i.natural}, attributen ${i.declared}`);
-      // Het aantal in de hero en de nummering van de labels worden met de hand bijgehouden.
-      const word = COUNT[r.projects];
-      if (!word || !r.hero.startsWith(word + ' ')) problems.push(`hero zegt "${r.hero}", er staan ${r.projects} projecten`);
-      const want = r.numbers.map((_, n) => String(n + 1).padStart(2, '0')).join(' ');
-      if (r.numbers.join(' ') !== want) problems.push(`nummering ${r.numbers.join(' ')}, verwacht ${want}`);
+      if (path === '/' && r.tiles !== PROJECTS) problems.push(`${r.tiles} tegels, site.json heeft ${PROJECTS} projecten`);
       if (problems.length) { failures++; console.log(`FOUT ${label}\n      ${problems.join('\n      ')}`); }
       else console.log(`ok   ${label}  scrollWidth ${r.scrollWidth} / innerWidth ${r.innerWidth}`);
       await page.close();
@@ -150,4 +146,4 @@ if (failures) {
   console.error(`\n${failures} controle(s) mislukt.`);
   process.exit(1);
 }
-console.log('\nGeen overflow, lege console, geen externe host, fonts en afbeeldingen kloppen.');
+console.log('\nGeen overflow, lege console, geen externe host, font en afbeeldingen kloppen.');
