@@ -1,21 +1,30 @@
 # prulwerk.nl
 
-Indexpagina van prulwerk.nl. Eén statisch bestand, geen buildstap, geen dependencies.
+Indexpagina van prulwerk.nl. Statisch, geen buildstap, geen dependencies.
 GitHub Pages serveert de root van `main`; een push is de deploy.
+De inhoud staat in `content/site.json` en wordt beheerd via `/admin/`.
 
 ```
-index.html            alles: opmaak, tekst en script
+index.html            de pagina: kop, hero met Grogg, lege galerij, voet, noscript-lijst
+site.js               gedeelde weergave (galerij, kop, rij-indeling); index.html en admin laden hem
+site.css              huisstijl en galerij; index.html en admin laden hem
+content/site.json     enige bron van de inhoud: kop en projecten, in volgorde
+admin/index.html      het adminportaal, één bestand, schrijft via de GitHub API naar deze repo
+admin/logic.js        pure logica van de admin (validatie, plan voor de commit, opslaan); ook voor Node
 evenmatch.webp        schermafdruk voor de Even Match-kaart
 asteria.webp          schermafdruk voor de Asteria-kaart, 600px breed
 leto.webp             schermafdruk voor de Leto-kaart, 600px breed, demo op gegenereerde data
 prijswacht.webp       schermafdruk voor de Prijswacht-kaart, 600px breed, ontwerp met voorbeeldprijzen
 klantwerk.webp        schermafdruk voor de kaart Klantwerk: schoonmaak, 600px breed, zonder naam, regio en prijzen
-tokenburner.webp      schermafdruk voor de Tokenburner-kaart, 600px breed, bovenkant van de projectpagina in donker
-fonts/                Archivo 700 en 900, Instrument Sans (variabel) en JetBrains Mono 400, zelf gehost, latin-subset
-og.png                Open Graph-beeld, 1200x630, gerenderd met tools/make-og.mjs
-robots.txt            alles toegestaan, verwijst naar de sitemap
+tokenburner.webp      schermafdruk voor de Tokenburner-kaart, 600px breed
+<id>-<tijdstempel>.webp   beelden die de admin heeft geüpload, in de root
+grogg.webp            Grogg boven in de pagina, 343 x 264, transparant
+fonts/                Plus Jakarta Sans (variabel 200 tot 800, latin-subset) en Archivo 900 (alleen voor og.png)
+og.png                Open Graph-beeld, 1200x630, nog in de oude stijl (donker, lime); gerenderd met tools/make-og.mjs
+robots.txt            alles toegestaan behalve /admin/, verwijst naar de sitemap
 sitemap.xml           één URL; lastmod met de hand bij een inhoudelijke wijziging
-tools/check.mjs       meet overflow, console, externe hosts, fonts en afbeeldingsmaten in headless Chromium
+tools/check.mjs       meet overflow, console, externe hosts, font en afbeeldingsmaten in headless Chromium
+tools/test-admin.mjs  test de logica van de admin en site.js met nagebootste fetch, zonder dependencies
 tools/make-og.mjs     rendert og.png uit de zelfgehoste Archivo
 docs/BACKLOG.md       genummerde stories, PW-01 en verder
 docs/PORTFOLIO.md     register: per project het oordeel van de portfolio-manager en de links heen en terug
@@ -30,57 +39,78 @@ CNAME                 prulwerk.nl
 
 ## Huisstijl
 
-Brandingsheet v1, augustus 2026. Donker is de basis.
+Licht, groen, met foto's en weinig tekst. Geen donkere modus en geen schakelaar. Het
+ontwerp kwam uit een mockup van 21 december 2026; de oude brandingsheet v1 (donker, lime,
+Archivo, projectaccenten) is vervallen.
 
-| Rol | Donker | Licht |
-|---|---|---|
-| Pagina | `#050505` | `#F4F4F1` |
-| Kaart | `#101010` | `#FFFFFF` |
-| Tekst | `#F2F2F0` | `#12120F` |
-| Tekst, label | `#83837E` | `#6B6B66` |
-| Accent | `#C9F531` | `#A6D400` |
-| Lijn en focus | `#C9F531` | `#718F00` |
+| Rol | Waarde |
+|---|---|
+| Grond | `#EAF4EE` |
+| Tweede grond (achter beelden) | `#DDEDE3` |
+| Tekst | `#173F2D` |
+| Tekst, secundair | `#3F6351` |
+| Accent | `#1F7A4D` |
+| Lijnen en randen van vlakken | `#BFDCCB` |
+| Vlak | `#FFFFFF`, rand 1,5px lijnkleur, radius 22px |
 
-De labelkleur is de lichtste tekst die nog als tekst gebruikt wordt (de labels boven de
-projecten op 12px, de footer op 14px) en moet daarom 4,5:1 halen op elk vlak waar hij op
-staat, ook op de tweede kaartlaag. `#83837E` haalt 5,35 / 5,00 / 4,62 op pagina, kaart en `#191919`;
-`#6B6B66` haalt 4,86 / 5,36 / 4,56 op pagina, kaart en `#EDEDE9`. De oorspronkelijke
-`#6B6B67` en `#86867F` uit brandingsheet v1 bleven op 3,1 tot 3,8 steken.
+Knoppen zijn volledig rond: primair accent met wit, secundair wit met rand. Lettertype
+Plus Jakarta Sans, zelf gehost (`fonts/plus-jakarta-sans.woff2`, `font-weight: 200 800`,
+`font-display: swap`); de pagina doet geen verzoek naar een andere host. Randen van
+invoervelden in de admin zijn donkerder (`#5F8A72`) omdat `#BFDCCB` geen 3:1 haalt.
+Beweging is subtiel (entree, hover-zoom alleen bij `(hover: hover)`, `:active` op knoppen)
+en valt weg bij `prefers-reduced-motion`. De favicons zijn de oude iconenset en bleven
+ongewijzigd; `og.png` ook, dat staat dus nog in de oude stijl.
 
-Lime is nooit een heel vlak: knoppen, onderstrepingen en de onderste balk in het icoon.
-In licht is de accentkleur een tint dieper, en de lijnvariant nog een tint dieper omdat
-een focusrand 3:1 moet halen op elk licht vlak, en de krapste is de tweede kaartlaag
-`#EDEDE9`; `#A6D400` komt daar niet verder dan 1,6:1. Het
-achtervoegsel `.nl` in de wordmark mag wel de volle accentkleur zijn, want een logotype
-valt buiten WCAG 1.4.3.
+Bovenaan staat Grogg met een tekstballon met de kop. De projecten staan als fotogalerij met
+ritme (`planRows` in `site.js`): eerst twee naast elkaar (7 : 5, beeld 4:3 en 1:1), dan drie
+staand (3:4), en zo verder. Blijft er van een rij minder over: één wordt een brede band
+(beeld links ca. 40%), twee een paar, drie een rij van drie. Zes projecten geven 2, 3, 1.
+Op telefoonbreedte (tot 720px) stapelt alles. Per project staat er alleen het beeld, de
+naam, één regel, eventueel één statuswoord als pil, en hoogstens één knop.
 
-Typografie volgens de brandingsheet: Archivo 900 voor koppen en 700 voor knoppen,
-Instrument Sans voor lopende tekst, JetBrains Mono voor de labels boven de projecten.
-Alle drie zelf gehost; de pagina doet geen verzoek naar een andere host.
+## Inhoud en admin
 
-Een kaart is sinds PW-13 een rij: label, naam, één alinea en twee links, met rechts de
-schermafdruk op een vlak in de tweede kaartlaag. De oude kaart met drie feitregels bestaat
-niet meer; wat een bezoeker moet weten over de status staat in het label of in de alinea.
-Vanaf 980px staan de projecten als twee lijsten naast elkaar (PW-14), met de schermafdruk
-onder de tekst; een oneven laatste project krijgt de volle breedte als rij.
+`content/site.json` is de enige bron: `kop`, `kopAccent` en `projecten` (de volgorde in de
+array is de volgorde op de site). Per project `id`, `naam`, `regel`, `status`, `knop`,
+`url`, `beeld`, `b`, `h` en `alt`. `b` en `h` zijn de echte maten van het beeld; ze staan in
+`site.json` (en worden door de admin bij het uploaden bepaald) en worden als `width` en
+`height` op de `<img>` gezet. Een project zonder url heeft geen knop.
 
-Projecten houden hun eigen accent binnen hun eigen kaart, op twee plekken: in het
-merkteken en als streep van 4px boven de schermafdruk. Even Match cyaan `#00D9F5`,
-Asteria oranje `#F97038`, Leto paars `#B79CFF`, Prijswacht blauw `#5B9DFF`, Tokenburner vuuroranje `#FFA51F`. Leto,
-Prijswacht en Tokenburner hebben geen lichte variant: als tekst komen die kleuren niet voor, en in het
-merkteken staan ze op hun eigen donkere vlak. Een kaart zonder eigen merk krijgt een
-streep in de labelkleur. De accenten staan los van het prulwerk-palet en gaan niet mee
-in een rebrand van de indexpagina.
+`index.html` haalt `content/site.json` op en bouwt de galerij met DOM-methodes. Alle tekst
+gaat via `textContent` en `setAttribute`, nooit via `innerHTML`, en alleen `https:`-links en
+beeldnamen die aan `^[a-z0-9][a-z0-9._-]*\.(webp|png|jpg|jpeg)$` voldoen worden getoond. Dat
+staat in `site.js`, want `site.json` wordt door de admin geschreven.
 
-Een project toevoegen: kopieer een `<article class="project">` blok in `index.html` en
-vervang het label (nummer, soort, één statuswoord), de naam, de alinea en de twee links.
-Pas het aantal in de hero aan. De streep krijgt zijn kleur via een klasse `p-<naam>` die
-`--stripe` zet. De schermafdruk is een los `.webp`-bestand in de root, hoogstens 600px
-breed (hij wordt nooit breder getoond dan 380px), met `width` en `height` op de echte
-maten.
-Niets als data-URI in `index.html`; de kaartbeelden blijven losse bestanden.
-Draai daarna `node tools/check.mjs` (Playwright globaal, zie het kopcommentaar van het script);
-de uitkomst hoort in de story onder Test.
+`/admin/` (noindex, `Disallow` in `robots.txt`) is een statische pagina die zonder server
+rechtstreeks naar deze repo schrijft via `api.github.com`. Het is de enige plek op de site
+die een andere host aanroept; `index.html` doet dat nooit. De eigenaar logt in met een
+fine-grained token op alleen `SirSquirell/prulwerk.nl` met Contents: Read and write, dat
+in `localStorage` ("onthoud") of `sessionStorage` staat en nergens anders heen gaat. Opslaan
+is één commit op `main` via de Git Data API, zonder force; is `site.json` op `main`
+intussen veranderd, dan meldt de admin dat en overschrijft hij niets.
+
+Wat de admin wel en niet verwijdert: een beeld verdwijnt alleen als geen project het meer
+gebruikt, het uit een eerdere admin-upload komt (naam eindigt op `-<cijfers>.webp`, of
+`.jpg` bij de JPEG-terugval) en het in de vorige `site.json` stond. De zes oorspronkelijke
+beelden, `grogg.webp`, `og.png` en alle andere bestanden verwijdert hij nooit.
+
+De admin heeft een eigen test: `node tools/test-admin.mjs` (validatie, id's, volgorde,
+de tree, een geweigerde PATCH). Het opslaan naar GitHub zelf is alleen met een echt token te
+proberen. Draai na een wijziging aan opmaak of projecten ook `node tools/check.mjs`
+(Playwright globaal, zie het kopcommentaar van het script); de uitkomst hoort in de story
+onder Test.
+
+### Een project toevoegen
+
+Via `/admin/`: "Project toevoegen", naam, regel, eventueel status, knoptekst en url, een alt-tekst
+en een beeld (de admin verkleint naar hoogstens 600px breed en maakt er WebP van), daarna
+Opslaan. Zonder admin: een object in `content/site.json` en een `.webp` van hoogstens 600px
+in de root, met `b` en `h` op de echte maten. Niets als data-URI.
+
+**De regel over de portfolio-manager blijft gelden voor elk nieuw project en elke nieuwe
+link, ook als die via de admin wordt toegevoegd.** De admin kan dat niet afdwingen: de
+poort staat bij wie hem gebruikt. Dus eerst een oordeel van de agent, in `docs/PORTFOLIO.md`,
+en dan pas toevoegen.
 
 ## Portfolio-manager
 

@@ -182,3 +182,23 @@ media, en de Sint-staf in beeld) zijn daar hersteld.
 
 De zin op kaart 06 is op 5 december langs dezelfde losse agent geweest: TOELATEN. Punt 6 ok,
 punt 1 tot en met 5 en 7 tot en met 10 veranderen er niet door.
+
+## Vierde ronde, 21 december: de nieuwe huisstijl (geen onafhankelijk oordeel)
+
+Zelfde zes projecten en zelfde doel-url's; er is geen kaart of link bijgekomen. De kaarten
+zijn wel korter geworden (`content/site.json`). Deze ronde is door de bouwende sessie zelf
+langs de toets gelopen, omdat een subagent niet beschikbaar was. Dat is geen onafhankelijk
+oordeel. Elke kaart blijft op de stand van de tabel hierboven staan.
+
+- Punt 6 (eerlijk): geen bewering is bijgekomen of sterker geworden; elke regel is een
+  ingekorte zin uit de vorige kaart.
+- Voorbehouden die uit beeld zijn: bij Leto dat de API-voorwaarden voor delen nog een open
+  vraag zijn en dat de extensie nog niet te installeren is (blijft: status "demo" en knop
+  "Demo"); bij Prijswacht dat meldingen en het Black Friday-oordeel nog komen (blijft:
+  "op uitnodiging"); bij Tokenburner 4000 dat de app nog niet te downloaden is (blijft:
+  "binnenkort"). **Eerst, voor deze branch naar `main` gaat: de portfolio-manager langs laten
+  gaan, met name over Leto en Tokenburner 4000.**
+- Het projectaccent per kaart (punt 7) bestaat niet meer; de huisstijl is één groen palet.
+- Nieuw: projecten kunnen via `/admin/` worden toegevoegd. De poortwachter wordt daar niet
+  afgedwongen; de regel staat in CLAUDE.md en README.
+

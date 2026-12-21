@@ -554,4 +554,100 @@ vijf `<article>`-blokken is leeg).
 
 ---
 
-Eerstvolgende vrije nummer: **PW-15**.
+## PW-15 Nieuwe huisstijl met fotogalerij
+
+**Status:** gebouwd op de branch `nieuwe-versie-met-admin`, nog niet op `main`
+
+**Waarom.** Mathijs koos op 21 december een nieuw ontwerp: licht en groen, met foto's en
+heel weinig tekst, en Grogg met een tekstballon bovenaan. Dat vervangt de donkere pagina van
+PW-13 en PW-14.
+
+**Scope.**
+- `index.html`, `site.css` en `site.js`: Plus Jakarta Sans, grond `#EAF4EE`, tekst `#173F2D`,
+  accent `#1F7A4D`; fotogalerij met ritme (7 : 5, drie staand, brede band, stapelen op
+  telefoon); entree, hover-zoom en `:active` met een `prefers-reduced-motion`-regel.
+- `content/site.json` als enige bron van de inhoud, `b` en `h` per beeld in dat bestand.
+  Per project alleen beeld, naam, één regel, eventueel één statuswoord en hoogstens één knop.
+- Geen donkere modus. `fonts/`: Archivo 700, Instrument Sans en JetBrains Mono weg; Archivo
+  900 blijft omdat `tools/make-og.mjs` hem nodig heeft.
+- `tools/check.mjs` aangepast: één font, geen thema's, tegels uit `site.json`, ook `/admin/`.
+- CLAUDE.md en README bijgewerkt.
+
+**Besloten.**
+- Zelfde zes projecten en zelfde doel-url's. Er is geen kaart of link bijgekomen.
+- `site.css` is een apart bestand, zodat het voorbeeld in de admin dezelfde regels gebruikt.
+  Daarmee is `index.html` niet meer het enige bestand met opmaak.
+- De teksten zijn korter dan op de oude kaarten. Wat daarbij uit beeld verdween (bij Leto het
+  voorbehoud over de API-voorwaarden, bij Tokenburner dat de app nog niet te downloaden is)
+  is niet opnieuw beoordeeld door de portfolio-manager; zie `docs/PORTFOLIO.md`.
+- `og.png` is niet aangeraakt en staat nog in de oude stijl.
+
+**Acceptatiecriteria.**
+- `node tools/check.mjs` groen.
+- Zes projecten in de volgorde 2, 3, 1; bij een ander aantal volgt `planRows` de regels.
+- Zonder JavaScript staat er een lijst van de zes projecten met links.
+
+**Afhankelijkheden.** PW-13, PW-14. PW-16 voor het beheer.
+
+**Test.** 21 december. `node tools/check.mjs` met Playwright globaal en `/usr/bin/google-chrome`:
+tien regels `ok` (index en admin op 320, 375, 768, 1024 en 1600px) en zeven voor de
+statische bestanden. Bekeken in headless Chromium op 375, 768 en 1360px. Niet gedaan: de
+pagina op een echte telefoon of in Safari, en de live adressen (niet bereikbaar vanuit de
+sessie). De portfolio-manager is niet als subagent langs geweest.
+
+---
+
+## PW-16 Adminportaal
+
+**Status:** gebouwd op de branch `nieuwe-versie-met-admin`, het echte opslaan is niet geprobeerd
+
+**Waarom.** Mathijs wil teksten, volgorde, projecten en schermafdrukken kunnen aanpassen
+zonder code, en niet voor elke wijziging een sessie of een editor nodig hebben.
+
+**Scope.**
+- `/admin/index.html` (noindex, `Disallow: /admin/`), `admin/logic.js`, en de weergave uit
+  `site.js` voor het voorbeeld.
+- Inloggen met een fine-grained token op alleen deze repo; `permissions.push` moet waar zijn.
+  `localStorage` bij "Onthoud op dit apparaat", anders `sessionStorage`.
+- Bewerken: kop en accentwoord; per project naam, regel (teller, zachte waarschuwing boven
+  60), status, knoptekst, url, alt-tekst en beeld; omhoog, omlaag, verwijderen met bevestiging
+  in de pagina, toevoegen (onderaan). Slepen is niet gebouwd.
+- Beeld: png, jpg of webp tot 8 MB, in de browser verkleind naar hoogstens 600px en WebP
+  (JPEG als terugval, dan `.jpg`), naam `<id>-<tijdstempel>`.
+- Opslaan: één commit op `main` via de Git Data API, zonder force. Is `site.json` intussen
+  veranderd, dan een conflict met "Opnieuw laden".
+- `tools/test-admin.mjs`.
+
+**Besloten.**
+- Een conflict wordt niet pas aan de PATCH gezien: de admin onthoudt bij het laden de kop van
+  `main` en de sha van `site.json`, en vergelijkt die vlak voor het schrijven. Alleen een
+  geweigerde PATCH vangen zou een tussentijdse wijziging stil overschrijven.
+- De admin verwijdert alleen beelden uit een eerdere admin-upload die in de vorige
+  `site.json` stonden. De zes oorspronkelijke beelden, `grogg.webp` en `og.png` nooit.
+- De admin kan de poortwachter niet afdwingen. De regel over de portfolio-manager staat in
+  CLAUDE.md en README bij "Een project toevoegen".
+
+**Acceptatiecriteria.**
+- `node tools/test-admin.mjs` groen.
+- Zonder token doet de pagina geen verzoek naar een andere host.
+- Een fout staat bij het veld, in tekst. Elk veld heeft een label, de raakvlakken zijn minstens 44px.
+
+**Afhankelijkheden.** PW-15.
+
+**Test.** 21 december.
+- `node tools/test-admin.mjs`: 32 geslaagd, 0 mislukt (validatie, id's, volgorde, de tree met
+  beschermde beelden, de opslagvolgorde, een geweigerde PATCH, een conflict, het token niet in
+  foutmeldingen, inloggen zonder push-recht).
+- In headless Chromium met `api.github.com` nagebootst (Playwright `route`): inloggen,
+  laden, tekst en volgorde wijzigen, project toevoegen met id uit de naam, validatiefouten,
+  een beeld kiezen (verkleind naar WebP, 600px), verwijderen met bevestiging, opslaan en de
+  gevraagde API-aanroepen in de goede volgorde. Token in `sessionStorage` zonder vinkje.
+- **Niet getest: het echte opslaan naar GitHub.** Er was geen token. Of de Git Data API de
+  tree met `sha: null` en de blobs zo accepteert, en of de CORS-aanroepen vanuit de
+  browser slagen, is dus niet gezien. Ook niet getest: de vinkje-variant met `localStorage`,
+  WebP-codering in Safari (de terugval op JPEG is niet doorlopen), slepen (niet gebouwd) en
+  schermlezers. Eerste echte keer: sla een kleine tekstwijziging op en kijk naar de commit.
+
+---
+
+Eerstvolgende vrije nummer: **PW-17**.
