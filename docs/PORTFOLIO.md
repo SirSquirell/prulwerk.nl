@@ -12,19 +12,21 @@ hier dan met datum.
 Deze repo is publiek en Pages serveert ook dit bestand: geen namen van personen, en werk
 voor een ander staat hier zonder naam.
 
-| Project | Soort | Stand, 12 nov 2026 | Link heen | Link terug |
+| Project | Soort | Stand, 21 dec 2026 | Link heen | Link terug |
 |---|---|---|---|---|
 | Even Match | eigen | ONDER VOORWAARDEN: live nalopen | `evenmatch.prulwerk.nl` | footer, sinds 0.04.3 |
-| Asteria | eigen | ONDER VOORWAARDEN: live nalopen | `asteria.prulwerk.nl` | wordmark in de kop, ook in de handleiding |
-| Leto | eigen | ONDER VOORWAARDEN: live nalopen; blokkade op 11 nov opgeheven door Mathijs | `leto.prulwerk.nl`, knop naar de demo | wordmark in de kop en footer |
-| Prijswacht | eigen | ONDER VOORWAARDEN: live nalopen, en uiterlijk 27 nov 2026 opnieuw langs; blokkade op 11 nov opgeheven door Mathijs | `prijs.prulwerk.nl` (inlogscherm), knop Broncode | wordmark rechtsboven |
-| Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
-| Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 2 dec 2026: beide "eerst"-voorwaarden afgevinkt; opnieuw langs zodra de app te downloaden is en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
-| Notch PoC | eigen | BLOKKEREN als eigen kaart, 5 dec 2026; staat als één zin op de kaart van Tokenburner 4000 | `tokenburner.prulwerk.nl/#windows` | die van Tokenburner 4000 |
+| Asteria | eigen | ONDER VOORWAARDEN: live nalopen; bevestigen dat € 121.303,57 demogegevens zijn | `asteria.prulwerk.nl` | wordmark in de kop, ook in de handleiding |
+| Leto | eigen | ONDER VOORWAARDEN: "eerst" afgevinkt; live nalopen en opnieuw langs als de API-voorwaarden beantwoord zijn | `leto.prulwerk.nl`, knop naar de demo | wordmark in de kop en footer |
+| Prijswacht | eigen | ONDER VOORWAARDEN, 21 dec 2026: wijziging a gedaan, wijziging b OPEN (nieuw beeld of akkoord van Mathijs); de branch mag daarom nog niet naar `main` | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
+| Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: "eerst" afgevinkt; opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
+| Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 21 dec 2026: "eerst" afgevinkt; opnieuw langs bij een download en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
+| Notch PoC | eigen | BLOKKEREN als eigen kaart, 5 dec 2026; de zin op de kaart van Tokenburner 4000 is vervallen met de nieuwe huisstijl | geen | geen |
+| Admin (`/admin/`) | beheer, geen kaart | ONDER VOORWAARDEN, 21 dec 2026: mag mee, met later-punten | geen, `noindex` | geen |
 
-De agent is drie keer langs geweest: twee keer op 11 november en één keer op 12 november,
-na het nieuwe ontwerp (PW-13). Telkens op de repo's van de projecten. De live adressen
-waren vanuit de sessie niet bereikbaar, dus punt 1 en 2 zijn nergens live gezien.
+De agent is vier keer langs geweest: twee keer op 11 november, één keer op 12 november, na
+het nieuwe ontwerp (PW-13), en op 21 december na de nieuwe huisstijl (PW-15). Telkens op de
+repo's van de projecten. De live adressen waren vanuit de sessie niet bereikbaar, dus punt 1
+en 2 zijn nergens live gezien.
 `tools/check.mjs` is door de bouwende sessie gedraaid en groen (punt 7).
 
 ## Derde ronde, 12 november: het nieuwe ontwerp
@@ -183,22 +185,47 @@ media, en de Sint-staf in beeld) zijn daar hersteld.
 De zin op kaart 06 is op 5 december langs dezelfde losse agent geweest: TOELATEN. Punt 6 ok,
 punt 1 tot en met 5 en 7 tot en met 10 veranderen er niet door.
 
-## Vierde ronde, 21 december: de nieuwe huisstijl (geen onafhankelijk oordeel)
+Op 21 december is die zin met de nieuwe huisstijl van de kaart van Tokenburner 4000
+verdwenen; Notch PoC staat dus nergens meer op de pagina.
 
-Zelfde zes projecten en zelfde doel-url's; er is geen kaart of link bijgekomen. De kaarten
-zijn wel korter geworden (`content/site.json`). Deze ronde is door de bouwende sessie zelf
-langs de toets gelopen, omdat een subagent niet beschikbaar was. Dat is geen onafhankelijk
-oordeel. Elke kaart blijft op de stand van de tabel hierboven staan.
+## Vierde ronde, 21 december: de nieuwe huisstijl
 
-- Punt 6 (eerlijk): geen bewering is bijgekomen of sterker geworden; elke regel is een
-  ingekorte zin uit de vorige kaart.
-- Voorbehouden die uit beeld zijn: bij Leto dat de API-voorwaarden voor delen nog een open
-  vraag zijn en dat de extensie nog niet te installeren is (blijft: status "demo" en knop
-  "Demo"); bij Prijswacht dat meldingen en het Black Friday-oordeel nog komen (blijft:
-  "op uitnodiging"); bij Tokenburner 4000 dat de app nog niet te downloaden is (blijft:
-  "binnenkort"). **Eerst, voor deze branch naar `main` gaat: de portfolio-manager langs laten
-  gaan, met name over Leto en Tokenburner 4000.**
-- Het projectaccent per kaart (punt 7) bestaat niet meer; de huisstijl is één groen palet.
-- Nieuw: projecten kunnen via `/admin/` worden toegevoegd. De poortwachter wordt daar niet
-  afgedwongen; de regel staat in CLAUDE.md en README.
+Onafhankelijk oordeel van de agent `portfolio-manager`, 21 december 2026. Zelfde zes
+projecten en zelfde doel-url's; er is geen kaart of link bijgekomen. Uitkomst: alle zes
+ONDER VOORWAARDEN, niets geblokkeerd. De kaarten zijn korter geworden (`content/site.json`);
+de agent eiste vier tekstwijzigingen, die in dezelfde branch zijn doorgevoerd en in
+`content/site.json` en de noscript-lijst in `index.html` staan.
 
+- [x] Leto: de regel is "Je Trading 212-posities in beeld. Nog niet te installeren." Status
+  "demo" en knop "Demo" blijven. Dit was een "eerst"-voorwaarde.
+- [x] Tokenburner 4000: de status is "nog geen download" (was "binnenkort"). Dit was een
+  "eerst"-voorwaarde.
+- [x] Klantwerk: schoonmaak: de alt-tekst is "De homepage op een telefoon: een grote kop en
+  een blok om te boeken met je postcode." Dit was een "eerst"-voorwaarde.
+- [x] Prijswacht, wijziging a: de regel is "Volgt prijzen bij winkels. Het beeld is een
+  ontwerp." en de knop heet "Inloggen", omdat hij naar een inlogscherm leidt.
+- [ ] Prijswacht, wijziging b, **OPEN**: een nieuw beeld zonder aftelling en winkelnamen, of
+  Mathijs aanvaardt de namen in beeld met datum in het register. Zolang dit vakje leeg is,
+  mag de branch niet naar `main`. Alleen Mathijs kiest.
+
+De rijen Notch PoC en Prijswacht in de tabel zijn gecorrigeerd: de zin over de notch op de
+Tokenburner-kaart is vervallen, en de knop Broncode op de Prijswacht-kaart ook.
+
+### Later-punten uit dit oordeel
+
+- [ ] Alle vijf de links live nalopen (punt 1 en 2): de agent kon de adressen niet ophalen.
+- [ ] Asteria: bevestigen of € 121.303,57 in de schermafdruk demogegevens zijn.
+- [ ] Prijswacht: nagaan of de Worker nog verzamelt ("Volgt" staat in de tegenwoordige tijd).
+- [ ] Leto: opnieuw langs als de vraag over de API-voorwaarden beantwoord is.
+- [ ] Tokenburner 4000: opnieuw langs bij een download, en uiterlijk 31 januari 2027.
+- [ ] Klantwerk: schoonmaak: opnieuw langs als de site live gaat.
+
+## Admin
+
+Geen kaart en geen link van of naar prulwerk.nl: `/admin/` is `noindex`. Oordeel van de agent,
+21 december 2026: mag mee. Later-punten:
+
+- [ ] `Disallow: /admin/` in `robots.txt` verhindert dat een crawler de `noindex` leest. Kiezen
+  tussen de regel laten staan en de `Disallow` schrappen.
+- [ ] Het token een vervaldatum geven.
+- [ ] Een CSP-meta met `connect-src` overwegen.
