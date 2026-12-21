@@ -29,7 +29,7 @@
     {
       "id": "leto",
       "naam": "Leto",
-      "regel": "Hetzelfde voor Trading 212.",
+      "regel": "Je Trading 212-posities in beeld. Nog niet te installeren.",
       "status": "demo",
       "knop": "Demo",
       "url": "https://leto.prulwerk.nl/demo/",
@@ -41,9 +41,9 @@
     {
       "id": "prijswacht",
       "naam": "Prijswacht",
-      "regel": "Volgt prijzen bij Nederlandse winkels.",
+      "regel": "Volgt prijzen bij winkels. Het beeld is een ontwerp.",
       "status": "op uitnodiging",
-      "knop": "Open",
+      "knop": "Inloggen",
       "url": "https://prijs.prulwerk.nl",
       "beeld": "prijswacht.webp",
       "b": 600,
@@ -60,13 +60,13 @@
       "beeld": "klantwerk.webp",
       "b": 600,
       "h": 840,
-      "alt": "De homepage op een telefoon: de kop Thuiskomen in een schoon huis en een blok om te boeken met je postcode."
+      "alt": "De homepage op een telefoon: een grote kop en een blok om te boeken met je postcode."
     },
     {
       "id": "tokenburner",
       "naam": "Tokenburner 4000",
       "regel": "Grogg, een maatje in de hoek van je scherm.",
-      "status": "binnenkort",
+      "status": "nog geen download",
       "knop": "Bekijk",
       "url": "https://tokenburner.prulwerk.nl",
       "beeld": "tokenburner.webp",
