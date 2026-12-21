@@ -17,7 +17,7 @@ voor een ander staat hier zonder naam.
 | Even Match | eigen | ONDER VOORWAARDEN: live nalopen | `evenmatch.prulwerk.nl` | footer, sinds 0.04.3 |
 | Asteria | eigen | ONDER VOORWAARDEN: live nalopen; bevestigen dat € 121.303,57 demogegevens zijn | `asteria.prulwerk.nl` | wordmark in de kop, ook in de handleiding |
 | Leto | eigen | ONDER VOORWAARDEN: "eerst" afgevinkt; live nalopen en opnieuw langs als de API-voorwaarden beantwoord zijn | `leto.prulwerk.nl`, knop naar de demo | wordmark in de kop en footer |
-| Prijswacht | eigen | ONDER VOORWAARDEN, 21 dec 2026: wijziging a gedaan, wijziging b OPEN (nieuw beeld of akkoord van Mathijs); de branch mag daarom nog niet naar `main` | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
+| Prijswacht | eigen | ONDER VOORWAARDEN, 21 dec 2026: wijziging a gedaan; het beeld met aftelling en winkelnamen is op 21 dec aanvaard door Mathijs | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
 | Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: "eerst" afgevinkt; opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
 | Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 21 dec 2026: "eerst" afgevinkt; opnieuw langs bij een download en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
 | Notch PoC | eigen | BLOKKEREN als eigen kaart, 5 dec 2026; de zin op de kaart van Tokenburner 4000 is vervallen met de nieuwe huisstijl | geen | geen |
@@ -204,9 +204,9 @@ de agent eiste vier tekstwijzigingen, die in dezelfde branch zijn doorgevoerd en
   een blok om te boeken met je postcode." Dit was een "eerst"-voorwaarde.
 - [x] Prijswacht, wijziging a: de regel is "Volgt prijzen bij winkels. Het beeld is een
   ontwerp." en de knop heet "Inloggen", omdat hij naar een inlogscherm leidt.
-- [ ] Prijswacht, wijziging b, **OPEN**: een nieuw beeld zonder aftelling en winkelnamen, of
-  Mathijs aanvaardt de namen in beeld met datum in het register. Zolang dit vakje leeg is,
-  mag de branch niet naar `main`. Alleen Mathijs kiest.
+- [x] Prijswacht, wijziging b: Mathijs aanvaardt op 21 december 2026 het huidige beeld, met de
+  aftelling "black friday · 27 nov" en de winkelnamen erop. De regel op de kaart zegt dat het
+  beeld een ontwerp is. Een nieuw beeld mag later, via `/admin/`.
 
 De rijen Notch PoC en Prijswacht in de tabel zijn gecorrigeerd: de zin over de notch op de
 Tokenburner-kaart is vervallen, en de knop Broncode op de Prijswacht-kaart ook.
