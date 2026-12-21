@@ -1,0 +1,78 @@
+{
+  "kop": "Kleine dingen die af zijn.",
+  "kopAccent": "af",
+  "projecten": [
+    {
+      "id": "asteria",
+      "naam": "Asteria",
+      "regel": "Wat je DEGIRO-rekening elke dag waard was.",
+      "status": "",
+      "knop": "Bekijk",
+      "url": "https://asteria.prulwerk.nl",
+      "beeld": "asteria.webp",
+      "b": 600,
+      "h": 695,
+      "alt": "Asteria: het totale rekeningbedrag groot bovenaan, daaronder inleg, resultaat en dagkoers, en een lijngrafiek van de waarde over vijf jaar."
+    },
+    {
+      "id": "evenmatch",
+      "naam": "EvenMatch",
+      "regel": "Eerlijke teams voor EA FC, 2 tegen 2.",
+      "status": "",
+      "knop": "Open",
+      "url": "https://evenmatch.prulwerk.nl",
+      "beeld": "evenmatch.webp",
+      "b": 460,
+      "h": 424,
+      "alt": "EvenMatch na een loting: FC Utrecht (71) tegen AZ (73), met de eerlijkheidsbalk en het oordeel net aan."
+    },
+    {
+      "id": "leto",
+      "naam": "Leto",
+      "regel": "Hetzelfde voor Trading 212.",
+      "status": "demo",
+      "knop": "Demo",
+      "url": "https://leto.prulwerk.nl/demo/",
+      "beeld": "leto.webp",
+      "b": 600,
+      "h": 805,
+      "alt": "Leto op voorbeeldgegevens: grootste positie 9,8 procent, zeven posities, en een gestapelde grafiek van de waarde per instrument."
+    },
+    {
+      "id": "prijswacht",
+      "naam": "Prijswacht",
+      "regel": "Volgt prijzen bij Nederlandse winkels.",
+      "status": "op uitnodiging",
+      "knop": "Open",
+      "url": "https://prijs.prulwerk.nl",
+      "beeld": "prijswacht.webp",
+      "b": 600,
+      "h": 800,
+      "alt": "Ontwerp van Prijswacht met voorbeeldprijzen: een lijst met een aftelling naar Black Friday en per product de laagste prijs en de winkel."
+    },
+    {
+      "id": "klantwerk-schoonmaak",
+      "naam": "Klantwerk: schoonmaak",
+      "regel": "Website en portaal voor een schoonmaakbedrijf.",
+      "status": "klantwerk",
+      "knop": "",
+      "url": "",
+      "beeld": "klantwerk.webp",
+      "b": 600,
+      "h": 840,
+      "alt": "De homepage op een telefoon: de kop Thuiskomen in een schoon huis en een blok om te boeken met je postcode."
+    },
+    {
+      "id": "tokenburner",
+      "naam": "Tokenburner 4000",
+      "regel": "Grogg, een maatje in de hoek van je scherm.",
+      "status": "binnenkort",
+      "knop": "Bekijk",
+      "url": "https://tokenburner.prulwerk.nl",
+      "beeld": "tokenburner.webp",
+      "b": 600,
+      "h": 800,
+      "alt": "Tokenburner 4000 met Grogg, een oranje blokjesfiguur met twee ogen, en de knop Kijk wat hij doet."
+    }
+  ]
+}
