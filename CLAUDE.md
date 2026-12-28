@@ -11,7 +11,7 @@ site.css              huisstijl en galerij; index.html en admin laden hem
 content/site.json     enige bron van de inhoud: kop en projecten, in volgorde
 admin/index.html      het adminportaal, één bestand, schrijft via de GitHub API naar deze repo
 admin/logic.js        pure logica van de admin (validatie, plan voor de commit, opslaan); ook voor Node
-evenmatch.webp        schermafdruk voor de Even Match-kaart
+evenmatch.webp        schermafdruk voor de Even Match-kaart, 600px breed
 asteria.webp          schermafdruk voor de Asteria-kaart, 600px breed
 leto.webp             schermafdruk voor de Leto-kaart, 600px breed, demo op gegenereerde data
 prijswacht.webp       schermafdruk voor de Prijswacht-kaart, 600px breed, ontwerp met voorbeeldprijzen
@@ -108,6 +108,23 @@ Via `/admin/`: "Project toevoegen", naam, regel, eventueel status, knoptekst en 
 en een beeld (de admin verkleint naar hoogstens 600px breed en maakt er WebP van), daarna
 Opslaan. Zonder admin: een object in `content/site.json` en een `.webp` van hoogstens 600px
 in de root, met `b` en `h` op de echte maten. Niets als data-URI.
+
+### Na elke rebrand een nieuw beeld
+
+Verandert het uiterlijk van een project, dan hoort er in dezelfde ronde een nieuwe
+schermafdruk op deze site. Een rebrand is pas klaar als die er staat. Neem hem van de echte
+app of pagina, met de nieuwe stijl live of klaar om live te gaan, 600px breed als WebP, en
+werk in `content/site.json` ook `b`, `h` en `alt` bij. Zet beide tegelijk live. Kijk bij elke
+wijziging aan deze site of de andere beelden nog kloppen.
+
+| Beeld | Gemaakt | Toont |
+|---|---|---|
+| `evenmatch.webp` | 28 dec 2026 | versie 0.05.0, groene stijl |
+| `tokenburner.webp` | 28 dec 2026 | de groene pagina van 24 december |
+| `asteria.webp` | 2 sep 2026 | uiterlijk sindsdien niet omgezet |
+| `leto.webp` | 12 sep 2026 | uiterlijk sindsdien niet omgezet |
+| `prijswacht.webp` | 8 okt 2026 | ontwerp, donkere stijl; de app is nog donker |
+| `klantwerk.webp` | 11 nov 2026 | niet vergeleken, de repo van de klant is privé |
 
 **De regel over de portfolio-manager blijft gelden voor elk nieuw project en elke nieuwe
 link, ook als die via de admin wordt toegevoegd.** De admin kan dat niet afdwingen: de

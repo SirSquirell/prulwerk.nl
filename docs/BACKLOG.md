@@ -682,4 +682,24 @@ Safari, schermlezers, de balk-uitgang met een echte GitHub-respons.
 
 ---
 
-Eerstvolgende vrije nummer: **PW-17**.
+## PW-17 Nieuwe beelden voor Even Match en Tokenburner 4000
+
+**Waarom.** Even Match krijgt met 0.05.0 de groene stijl en Tokenburner had die sinds
+24 december, maar de galerij toonde bij beide nog het oude donkere beeld.
+
+**Scope.** Twee nieuwe schermafdrukken, de maten en alt-teksten in `content/site.json`, en de
+regel in CLAUDE.md dat elke rebrand een nieuw beeld krijgt. Niet in scope: Asteria, Leto en
+Prijswacht, die zijn niet van stijl veranderd.
+
+**Acceptatiecriteria.**
+- `node tools/check.mjs` groen, met de echte maten in `site.json`.
+- Gaat tegelijk met Even Match 0.05.0 live.
+
+**Afhankelijkheden.** Even Match 0.05.0.
+
+**Test.** `node tools/check.mjs` groen op 28 december, de galerij bekeken op 390 en 1280px.
+De portfolio-manager is langs geweest, zie de vijfde ronde in `docs/PORTFOLIO.md`.
+
+---
+
+Eerstvolgende vrije nummer: **PW-18**.

@@ -22,9 +22,9 @@
       "knop": "Open",
       "url": "https://evenmatch.prulwerk.nl",
       "beeld": "evenmatch.webp",
-      "b": 460,
-      "h": 424,
-      "alt": "EvenMatch na een loting: FC Utrecht (71) tegen AZ (73), met de eerlijkheidsbalk en het oordeel net aan."
+      "b": 600,
+      "h": 600,
+      "alt": "EvenMatch na een loting: FC Utrecht (70) tegen sc Heerenveen (68), met de balk van het verschil en Grogg die zegt: net aan."
     },
     {
       "id": "leto",
@@ -71,8 +71,8 @@
       "url": "https://tokenburner.prulwerk.nl",
       "beeld": "tokenburner.webp",
       "b": 600,
-      "h": 800,
-      "alt": "Tokenburner 4000 met Grogg, een oranje blokjesfiguur met twee ogen, en de knop Kijk wat hij doet."
+      "h": 450,
+      "alt": "De pagina van Tokenburner 4000: Je bureaumaatje doet mee, met Grogg, een oranje blokjesfiguur met twee ogen."
     }
   ]
 }

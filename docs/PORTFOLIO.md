@@ -23,11 +23,24 @@ voor een ander staat hier zonder naam.
 | Notch PoC | eigen | BLOKKEREN als eigen kaart, 5 dec 2026; de zin op de kaart van Tokenburner 4000 is vervallen met de nieuwe huisstijl | geen | geen |
 | Admin (`/admin/`) | beheer, geen kaart | ONDER VOORWAARDEN, 21 dec 2026: mag mee, met later-punten | geen, `noindex` | geen |
 
-De agent is vier keer langs geweest: twee keer op 11 november, één keer op 12 november, na
-het nieuwe ontwerp (PW-13), en op 21 december na de nieuwe huisstijl (PW-15). Telkens op de
+De agent is vijf keer langs geweest: twee keer op 11 november, één keer op 12 november, na
+het nieuwe ontwerp (PW-13), op 21 december na de nieuwe huisstijl (PW-15) en op 28 december bij de nieuwe beelden
+(PW-17). Telkens op de
 repo's van de projecten. De live adressen waren vanuit de sessie niet bereikbaar, dus punt 1
 en 2 zijn nergens live gezien.
 `tools/check.mjs` is door de bouwende sessie gedraaid en groen (punt 7).
+
+## Vijfde ronde, 28 december: nieuwe beelden (PW-17)
+
+Alleen de beelden en alt-teksten van Even Match en Tokenburner 4000 zijn nieuw; tekst en
+links zijn dezelfde. Oordeel van de agent: beide ONDER VOORWAARDEN, niets blokkeert.
+
+- [x] Even Match: beeld, alt-tekst en kaarttekst kloppen met 0.05.0, en die versie stond live
+  voordat het nieuwe beeld hier kwam.
+- [x] Even Match: Mathijs gaf op 28 december akkoord voor livegang, met de echte clublogo's
+  (FC Utrecht en sc Heerenveen) in beeld.
+- [x] Tokenburner 4000: beeld, alt-tekst en kaarttekst kloppen met de pagina in de repo.
+- [ ] Tokenburner 4000: opnieuw langs bij een download en uiterlijk 31 januari 2027.
 
 ## Derde ronde, 12 november: het nieuwe ontwerp
 
