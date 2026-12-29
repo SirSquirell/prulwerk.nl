@@ -15,20 +15,33 @@ voor een ander staat hier zonder naam.
 | Project | Soort | Stand, 21 dec 2026 | Link heen | Link terug |
 |---|---|---|---|---|
 | Even Match | eigen | ONDER VOORWAARDEN: live nalopen | `evenmatch.prulwerk.nl` | footer, sinds 0.04.3 |
-| Asteria | eigen | ONDER VOORWAARDEN: live nalopen; bevestigen dat € 121.303,57 demogegevens zijn | `asteria.prulwerk.nl` | wordmark in de kop, ook in de handleiding |
-| Leto | eigen | ONDER VOORWAARDEN: "eerst" afgevinkt; live nalopen en opnieuw langs als de API-voorwaarden beantwoord zijn | `leto.prulwerk.nl`, knop naar de demo | wordmark in de kop en footer |
-| Prijswacht | eigen | ONDER VOORWAARDEN, 29 dec 2026: nieuw beeld zonder aftelling; nagaan of de Worker nog verzamelt; live nalopen | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
+| Asteria | eigen | ONDER VOORWAARDEN, 29 dec 2026: samen met 0.75.0 live; live nalopen | `asteria.prulwerk.nl` | wordmark in de kop, ook in de handleiding |
+| Leto | eigen | ONDER VOORWAARDEN, 29 dec 2026: samen met de groene versie live; live nalopen en opnieuw langs als de API-voorwaarden beantwoord zijn | `leto.prulwerk.nl`, knop naar de demo | wordmark in de kop en footer |
+| Prijswacht | eigen | ONDER VOORWAARDEN, 29 dec 2026: samen met de groene versie live; nagaan of de Worker nog verzamelt; live nalopen | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
 | Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: "eerst" afgevinkt; opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
 | Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 21 dec 2026: "eerst" afgevinkt; opnieuw langs bij een download en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
 | Notch PoC | eigen | BLOKKEREN als eigen kaart, 5 dec 2026; de zin op de kaart van Tokenburner 4000 is vervallen met de nieuwe huisstijl | geen | geen |
 | Admin (`/admin/`) | beheer, geen kaart | ONDER VOORWAARDEN, 21 dec 2026: mag mee, met later-punten | geen, `noindex` | geen |
 
-De agent is zes keer langs geweest: twee keer op 11 november, één keer op 12 november, na
+De agent is zeven keer langs geweest: twee keer op 11 november, één keer op 12 november, na
 het nieuwe ontwerp (PW-13), op 21 december na de nieuwe huisstijl (PW-15) en op 28 december bij de nieuwe beelden
-(PW-17) en op 29 december bij het nieuwe beeld van Prijswacht (PW-18). Telkens op de
+(PW-17) en twee keer op 29 december: het beeld van Prijswacht (PW-18) en de groene beelden (PW-19). Telkens op de
 repo's van de projecten. De live adressen waren vanuit de sessie niet bereikbaar, dus punt 1
 en 2 zijn nergens live gezien.
 `tools/check.mjs` is door de bouwende sessie gedraaid en groen (punt 7).
+
+## Zevende ronde, 29 december: de groene beelden (PW-19)
+
+Asteria, Leto en Prijswacht: alle drie ONDER VOORWAARDEN, niets geblokkeerd. Alleen beelden en
+alt-teksten zijn nieuw.
+
+- [x] **Eerst:** `node tools/check.mjs` groen, register, story en beeldentabel in dezelfde commit.
+- [x] **Eerst, Leto:** het beeld zei "Positions held 7" en "9 open today". De app telt nu de open
+  posities, beeld en alt-tekst zijn opnieuw gemaakt. De agent heeft die tweede opname niet gezien.
+- [ ] **Eerst, bij livegang:** het project staat live voordat het beeld hier komt.
+- [ ] Links en doelen live nalopen.
+- [ ] Prijswacht: het inlogscherm belooft meldingen en een oordeel over kortingen die er niet zijn.
+- Suggestie: op de kaart van Asteria ziet een ziende bezoeker niet dat het demogegevens zijn.
 
 ## Zesde ronde, 29 december: het beeld van Prijswacht (PW-18)
 
@@ -37,7 +50,7 @@ de frontend in de repo.
 
 - [x] **Eerst:** `node tools/check.mjs` groen, register en story in dezelfde commit.
 - [ ] Nagaan of de Worker nog verzamelt; zo niet, dan moet "Volgt" weg.
-- [ ] Nagaan of MediaMarkt echt gevolgd wordt; zo niet, dan een beeld zonder die winkel.
+- [x] MediaMarkt staat niet meer in het beeld (PW-19).
 - [ ] Link en inlogscherm live nalopen.
 - Ook in dit beeld staan winkel- en merknamen (Coolblue, MediaMarkt). De agent leest het
   besluit van 21 december door naar dit beeld; een nieuw akkoord is dat niet.
@@ -238,7 +251,7 @@ Tokenburner-kaart is vervallen, en de knop Broncode op de Prijswacht-kaart ook.
 ### Later-punten uit dit oordeel
 
 - [ ] Alle vijf de links live nalopen (punt 1 en 2): de agent kon de adressen niet ophalen.
-- [ ] Asteria: bevestigen of € 121.303,57 in de schermafdruk demogegevens zijn.
+- [x] Asteria: € 121.303,57 komt uit de gegenereerde demogegevens, op 29 december bevestigd.
 - [ ] Prijswacht: nagaan of de Worker nog verzamelt ("Volgt" staat in de tegenwoordige tijd).
 - [ ] Leto: opnieuw langs als de vraag over de API-voorwaarden beantwoord is.
 - [ ] Tokenburner 4000: opnieuw langs bij een download, en uiterlijk 31 januari 2027.

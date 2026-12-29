@@ -11,8 +11,8 @@
       "url": "https://asteria.prulwerk.nl",
       "beeld": "asteria.webp",
       "b": 600,
-      "h": 695,
-      "alt": "Asteria: het totale rekeningbedrag groot bovenaan, daaronder inleg, resultaat en dagkoers, en een lijngrafiek van de waarde over vijf jaar."
+      "h": 450,
+      "alt": "Asteria op demogegevens: het totale rekeningbedrag groot bovenaan, daaronder inleg, resultaat en vandaag, en een lijngrafiek van de waarde over vijf jaar."
     },
     {
       "id": "evenmatch",
@@ -35,8 +35,8 @@
       "url": "https://leto.prulwerk.nl/demo/",
       "beeld": "leto.webp",
       "b": 600,
-      "h": 805,
-      "alt": "Leto op voorbeeldgegevens: grootste positie 9,8 procent, zeven posities, en een gestapelde grafiek van de waarde per instrument."
+      "h": 800,
+      "alt": "Leto op voorbeeldgegevens: grootste positie 9,8 procent, negen posities, en een gestapelde grafiek van de waarde per instrument."
     },
     {
       "id": "prijswacht",
@@ -48,7 +48,7 @@
       "beeld": "prijswacht.webp",
       "b": 600,
       "h": 800,
-      "alt": "De lijst van Prijswacht met voorbeeldprijzen: per product de laagste prijs, de winkel en of de prijs deze week zakte, steeg of gelijk bleef."
+      "alt": "De lijst van Prijswacht met voorbeeldprijzen: per product de laagste prijs, de winkel en of de prijs deze week zakte of gelijk bleef."
     },
     {
       "id": "klantwerk-schoonmaak",

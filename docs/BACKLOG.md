@@ -56,33 +56,22 @@ Bash-permissieregel voor `git push origin --delete` in zijn instellingen.
 
 ---
 
-## PW-02 Skill `prulwerk-huisstijl` meenemen in de tokenwijziging van text-3
+## PW-02 Oude kleurbestanden uit de skill `prulwerk-huisstijl` halen
 
 **Status:** eigenaar
 
-**Waarom.** De skill noemt in `SKILL.md` en `references/tokens.css` nog `#6B6B67` (donker)
-en `#86867F` (licht) als "Tekst, label". Deze pagina en asteria.prulwerk.nl gebruiken die
-kleur als echte tekst, en gemeten haalt hij daar 3,1 tot 3,8:1. De pagina is op
-2 september naar `#83837E` en `#6B6B66` gegaan (zie CLAUDE.md, palettabel). Zolang de skill
-de oude waarde geeft, zet de volgende nieuwe pagina hem er weer in.
+**Waarom.** De skill beschrijft sinds 21 december de groene stijl, maar `references/tokens.css`
+en `scripts/check-contrast.py` zijn nog van de oude. `SKILL.md` zegt dat je ze niet moet
+gebruiken; weg is veiliger.
 
-**Scope.** De rij "Tekst, label" in `SKILL.md`, de bijbehorende regels in
-`references/tokens.css`, en een zin dat de kleur 4,5:1 moet halen op elk vlak waar hij op
-staat, inclusief de tweede kaartlaag `#191919` / `#EDEDE9`. `scripts/check-contrast.py`
-toetst de labelkleur nu tegen 3,0; dat is de grens voor grafische elementen, niet voor
-tekst, en moet naar 4,5 zodat het script de fout de volgende keer zelf vindt. De skill staat buiten deze repo
-(gesynchroniseerde skill van Mathijs), dus dit kan alleen hij.
+**Scope.** Beide bestanden verwijderen of omzetten naar de groene tokens. De skill staat buiten
+deze repo, dus dit kan alleen Mathijs.
 
-**Acceptatiecriteria.**
-- `grep -rn "6B6B67\|86867F"` in de skillmap geeft niets terug.
-- `scripts/check-contrast.py` uit de skill meldt voor de labelkleur op alle zes vlakken
-  minstens 4,5.
+**Acceptatiecriteria.** `grep -rn "6B6B67\|86867F"` in de skillmap geeft niets terug.
 
-**Afhankelijkheden.** Geen. asteria.prulwerk.nl is al over: AS-07 daar zette licht op
-`#66665F` (4,93 op `#EDEDE9`). Twee pagina's, twee waarden voor hetzelfde token; de skill
-kiest er straks één, en dan volgt de andere pagina.
+**Afhankelijkheden.** Geen.
 
-**Test.** De twee acceptatiecriteria, met de hand.
+**Test.** De grep hierboven.
 
 ---
 
@@ -727,4 +716,31 @@ zegt "Met voorbeeldprijzen in beeld", want "Het beeld is een ontwerp" klopt niet
 
 ---
 
-Eerstvolgende vrije nummer: **PW-19**.
+## PW-19 Alle eigen projecten in de groene huisstijl
+
+**Status:** gebouwd op branches, nog niet live
+
+**Waarom.** Mathijs besloot op 29 december dat alles in lijn moet zijn. Asteria, Leto en
+Prijswacht waren nog donker en vielen in de galerij uit de toon.
+
+**Scope.** De drie projecten zelf, op `claude/groene-huisstijl` in hun eigen repo's, en hier
+nieuwe beelden voor `asteria.webp`, `leto.webp` en `prijswacht.webp` met `h` en `alt`.
+Klantwerk blijft in de stijl van de klant.
+
+**Besloten.** Alleen een lichte modus, ook in de extensies. In het Prijswacht-beeld staan
+Coolblue en Amazon, omdat die volgens de projectrepo echt zijn uitgelezen; van MediaMarkt is
+dat niet bekend.
+
+**Acceptatiecriteria.**
+- Project en beeld gaan samen live, het project eerst.
+- `node tools/check.mjs` en `node tools/test-admin.mjs` groen.
+
+**Afhankelijkheden.** De branches in de projectrepo's.
+
+**Test.** 29 december: `check.mjs` groen, `test-admin.mjs` 32 geslaagd, de galerij bekeken op
+1280px. Portfolio-manager: zie de zevende ronde in `docs/PORTFOLIO.md`. Niet getest: de live
+adressen en een echte telefoon.
+
+---
+
+Eerstvolgende vrije nummer: **PW-20**.

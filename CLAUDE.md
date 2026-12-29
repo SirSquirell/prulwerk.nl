@@ -121,9 +121,9 @@ wijziging aan deze site of de andere beelden nog kloppen.
 |---|---|---|
 | `evenmatch.webp` | 28 dec 2026 | versie 0.05.0, groene stijl |
 | `tokenburner.webp` | 28 dec 2026 | de groene pagina van 24 december |
-| `asteria.webp` | 2 sep 2026 | uiterlijk sindsdien niet omgezet |
-| `leto.webp` | 12 sep 2026 | uiterlijk sindsdien niet omgezet |
-| `prijswacht.webp` | 2 dec 2026 | echte frontend, nagebootste API, voorbeeldprijzen; donkere stijl |
+| `asteria.webp` | 29 dec 2026 | versie 0.75.0, groene stijl, demogegevens |
+| `leto.webp` | 29 dec 2026 | groene stijl (US-158), demogegevens |
+| `prijswacht.webp` | 29 dec 2026 | groene stijl, echte frontend, nagebootste API, voorbeeldprijzen |
 | `klantwerk.webp` | 11 nov 2026 | niet vergeleken, de repo van de klant is privé |
 
 **De regel over de portfolio-manager blijft gelden voor elk nieuw project en elke nieuwe
