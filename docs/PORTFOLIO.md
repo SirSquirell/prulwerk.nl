@@ -17,7 +17,7 @@ voor een ander staat hier zonder naam.
 | Even Match | eigen | ONDER VOORWAARDEN: live nalopen | `evenmatch.prulwerk.nl` | footer, sinds 0.04.3 |
 | Asteria | eigen | ONDER VOORWAARDEN, 29 dec 2026: samen met 0.75.0 live; live nalopen | `asteria.prulwerk.nl` | wordmark in de kop, ook in de handleiding |
 | Leto | eigen | ONDER VOORWAARDEN, 29 dec 2026: samen met de groene versie live; live nalopen en opnieuw langs als de API-voorwaarden beantwoord zijn | `leto.prulwerk.nl`, knop naar de demo | wordmark in de kop en footer |
-| Prijswacht | eigen | ONDER VOORWAARDEN, 29 dec 2026: samen met de groene versie live; nagaan of de Worker nog verzamelt; live nalopen | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
+| Prijswacht | eigen | ONDER VOORWAARDEN, 29 dec 2026: er komen geen prijzen binnen en de kaart zegt dat; weg als dat op 31 jan 2027 nog zo is, Mathijs beslist; live nalopen | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
 | Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: "eerst" afgevinkt; opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
 | Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 21 dec 2026: "eerst" afgevinkt; opnieuw langs bij een download en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
 | Notch PoC | eigen | BLOKKEREN als eigen kaart, 5 dec 2026; de zin op de kaart van Tokenburner 4000 is vervallen met de nieuwe huisstijl | geen | geen |
@@ -40,8 +40,19 @@ alt-teksten zijn nieuw.
   posities, beeld en alt-tekst zijn opnieuw gemaakt. De agent heeft die tweede opname niet gezien.
 - [ ] **Eerst, bij livegang:** het project staat live voordat het beeld hier komt.
 - [ ] Links en doelen live nalopen.
-- [ ] Prijswacht: het inlogscherm belooft meldingen en een oordeel over kortingen die er niet zijn.
+- [x] Prijswacht: het inlogscherm belooft geen meldingen en kortingsoordeel meer.
 - Suggestie: op de kaart van Asteria ziet een ziende bezoeker niet dat het demogegevens zijn.
+
+## Achtste ronde, 29 december: Prijswacht ligt stil
+
+ONDER VOORWAARDEN. Volgens `docs/status.md` in de projectrepo komen er geen prijzen binnen: de
+enige winkellink, bij bol, weigert sinds oktober. "Volgt prijzen" was dus niet waar. De regel en
+de alt zijn aangepast, en het beeld is opnieuw gemaakt van de versie die live staat.
+
+- [ ] Mathijs beslist of de kaart blijft. Advies: weg als er op 31 januari 2027 nog geen echte
+  prijzen binnenkomen.
+- [ ] Opnieuw langs na de Worker-deploy. Pas als er prijzen binnenkomen mag "Volgt" terug.
+- [ ] Prijswacht: "Ik let op de prijs" op het inlogscherm belooft te veel zolang hij stilligt.
 
 ## Zesde ronde, 29 december: het beeld van Prijswacht (PW-18)
 
@@ -252,7 +263,7 @@ Tokenburner-kaart is vervallen, en de knop Broncode op de Prijswacht-kaart ook.
 
 - [ ] Alle vijf de links live nalopen (punt 1 en 2): de agent kon de adressen niet ophalen.
 - [x] Asteria: € 121.303,57 komt uit de gegenereerde demogegevens, op 29 december bevestigd.
-- [ ] Prijswacht: nagaan of de Worker nog verzamelt ("Volgt" staat in de tegenwoordige tijd).
+- [x] Prijswacht: nagaan of de Worker nog verzamelt ("Volgt" staat in de tegenwoordige tijd).
 - [ ] Leto: opnieuw langs als de vraag over de API-voorwaarden beantwoord is.
 - [ ] Tokenburner 4000: opnieuw langs bij een download, en uiterlijk 31 januari 2027.
 - [ ] Klantwerk: schoonmaak: opnieuw langs als de site live gaat.

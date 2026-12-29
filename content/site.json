@@ -41,14 +41,14 @@
     {
       "id": "prijswacht",
       "naam": "Prijswacht",
-      "regel": "Volgt prijzen bij winkels. Met voorbeeldprijzen in beeld.",
+      "regel": "Prijzen volgen bij winkels. Ligt stil, beeld is voorbeeld.",
       "status": "op uitnodiging",
       "knop": "Inloggen",
       "url": "https://prijs.prulwerk.nl",
       "beeld": "prijswacht.webp",
       "b": 600,
       "h": 800,
-      "alt": "De lijst van Prijswacht met voorbeeldprijzen: per product de laagste prijs, de winkel en of de prijs deze week zakte of gelijk bleef."
+      "alt": "De lijst van Prijswacht met voorbeeldprijzen: Grogg zegt dat 2 dingen zijn gezakt, daaronder per product de prijs en de winkel, en bij de bovenste twee de daling deze week."
     },
     {
       "id": "klantwerk-schoonmaak",

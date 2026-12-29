@@ -718,12 +718,13 @@ zegt "Met voorbeeldprijzen in beeld", want "Het beeld is een ontwerp" klopt niet
 
 ## PW-19 Alle eigen projecten in de groene huisstijl
 
-**Status:** gebouwd op branches, nog niet live
+**Status:** live gezet op 29 december 2026
 
 **Waarom.** Mathijs besloot op 29 december dat alles in lijn moet zijn. Asteria, Leto en
 Prijswacht waren nog donker en vielen in de galerij uit de toon.
 
-**Scope.** De drie projecten zelf, op `claude/groene-huisstijl` in hun eigen repo's, en hier
+**Scope.** De drie projecten zelf in hun eigen repo's (Prijswacht werd door een andere sessie
+omgezet, de branch `claude/groene-huisstijl` daar is vervallen), en hier
 nieuwe beelden voor `asteria.webp`, `leto.webp` en `prijswacht.webp` met `h` en `alt`.
 Klantwerk blijft in de stijl van de klant.
 
