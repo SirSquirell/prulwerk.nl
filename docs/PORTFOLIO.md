@@ -60,7 +60,7 @@ Oordeel van de agent: ONDER VOORWAARDEN, niets blokkeert. Beeld, regel en alt-te
 de frontend in de repo.
 
 - [x] **Eerst:** `node tools/check.mjs` groen, register en story in dezelfde commit.
-- [ ] Nagaan of de Worker nog verzamelt; zo niet, dan moet "Volgt" weg.
+- [x] Nagaan of de Worker nog verzamelt; zo niet, dan moet "Volgt" weg.
 - [x] MediaMarkt staat niet meer in het beeld (PW-19).
 - [ ] Link en inlogscherm live nalopen.
 - Ook in dit beeld staan winkel- en merknamen (Coolblue, MediaMarkt). De agent leest het
