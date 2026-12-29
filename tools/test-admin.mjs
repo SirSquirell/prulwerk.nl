@@ -205,7 +205,8 @@ await test('commitMessage', () => {
 });
 await test('toJson: vaste sleutelvolgorde, ingesprongen, eindigt op een newline', () => {
   const s = L.toJson(siteJson);
-  assert.equal(s, readFileSync(join(root, 'content', 'site.json'), 'utf8'));
+  // Een checkout op Windows (core.autocrlf) geeft CRLF; in de repo en via de GitHub API is het LF.
+  assert.equal(s, readFileSync(join(root, 'content', 'site.json'), 'utf8').replace(/\r\n/g, '\n'));
 });
 
 // ---- GitHub, nagebootst ---------------------------------------------------
