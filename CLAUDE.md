@@ -14,7 +14,7 @@ admin/logic.js        pure logica van de admin (validatie, plan voor de commit, 
 evenmatch.webp        schermafdruk voor de Even Match-kaart, 600px breed
 asteria.webp          schermafdruk voor de Asteria-kaart, 600px breed
 leto.webp             schermafdruk voor de Leto-kaart, 600px breed, demo op gegenereerde data
-prijswacht.webp       schermafdruk voor de Prijswacht-kaart, 600px breed, ontwerp met voorbeeldprijzen
+prijswacht.webp       schermafdruk voor de Prijswacht-kaart, 600px breed, echte frontend met voorbeeldprijzen
 klantwerk.webp        schermafdruk voor de kaart Klantwerk: schoonmaak, 600px breed, zonder naam, regio en prijzen
 tokenburner.webp      schermafdruk voor de Tokenburner-kaart, 600px breed
 <id>-<tijdstempel>.webp   beelden die de admin heeft geüpload, in de root
@@ -123,7 +123,7 @@ wijziging aan deze site of de andere beelden nog kloppen.
 | `tokenburner.webp` | 28 dec 2026 | de groene pagina van 24 december |
 | `asteria.webp` | 2 sep 2026 | uiterlijk sindsdien niet omgezet |
 | `leto.webp` | 12 sep 2026 | uiterlijk sindsdien niet omgezet |
-| `prijswacht.webp` | 8 okt 2026 | ontwerp, donkere stijl; de app is nog donker |
+| `prijswacht.webp` | 2 dec 2026 | echte frontend, nagebootste API, voorbeeldprijzen; donkere stijl |
 | `klantwerk.webp` | 11 nov 2026 | niet vergeleken, de repo van de klant is privé |
 
 **De regel over de portfolio-manager blijft gelden voor elk nieuw project en elke nieuwe

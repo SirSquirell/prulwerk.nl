@@ -19,20 +19,22 @@ zonder test, ook als de test "met de hand, zo" is.
 branch die niemand meer ziet is waar werk twee keer gedaan wordt; dat is in Claudiclaude al
 eens met 23 branches misgegaan.
 
-**Scope.** De branches op de remote verwijderen. Op 12 november, na PW-13, staan er negen,
-allemaal zonder werk dat niet in `main` zit, en er is geen open PR:
+**Scope.** De branches op de remote verwijderen. Stand op 29 december, geteld tegen `main`:
 
 | Branch | Commits voor op `main` |
 |---|---|
+| `claude/charming-edison-qtea2g` | 0 |
+| `claude/compassionate-brahmagupta-dp038s` | 0 |
+| `claude/eager-wright-hitcdo` | 0 |
 | `claude/fable-5-tr3otb` | 0 |
 | `claude/go-rjnrlq` | 0 |
 | `claude/project-next-steps-8i73w4` | 0 |
 | `claude/skills-overview-gvlckf` | 0 |
-| `claude/eager-wright-hitcdo` | 0 |
-| `prijswacht-kaart` | 0, PR #5 is gemerged |
-| `claude/charming-edison-qtea2g` | 0, de vijfde kaart is met PW-13 meegegaan |
-| `claude/pensive-hawking-vcjlai` | 0, de branch van PW-13 |
-| `claude/keen-carson-b19o5j` | 1, een backlogcommit van 12 september die als squash in `main` zit; de inhoud is sindsdien verder bijgewerkt |
+| `nieuwe-beelden` | 0 |
+| `nieuwe-versie-met-admin` | 0 |
+| `prijswacht-kaart` | 0 |
+| `claude/keen-carson-b19o5j` | 1, de inhoud zit als squash in `main` |
+| `claude/pensive-hawking-vcjlai` | 2, van 2 december; het beeld is met PW-18 overgenomen. Pas weg als PW-18 op `main` staat |
 
 Niets aan `main` zelf.
 
@@ -556,7 +558,7 @@ vijf `<article>`-blokken is leeg).
 
 ## PW-15 Nieuwe huisstijl met fotogalerij
 
-**Status:** gebouwd op de branch `nieuwe-versie-met-admin`, nog niet op `main`
+**Status:** gebouwd, staat op `main`
 
 **Waarom.** Mathijs koos op 21 december een nieuw ontwerp: licht en groen, met foto's en
 heel weinig tekst, en Grogg met een tekstballon bovenaan. Dat vervangt de donkere pagina van
@@ -614,7 +616,7 @@ winkelnamen: wijziging b staat open in `docs/PORTFOLIO.md`.
 
 ## PW-16 Adminportaal
 
-**Status:** gebouwd op de branch `nieuwe-versie-met-admin`, het echte opslaan is niet geprobeerd
+**Status:** gebouwd, staat op `main`; het echte opslaan is niet geprobeerd
 
 **Waarom.** Mathijs wil teksten, volgorde, projecten en schermafdrukken kunnen aanpassen
 zonder code, en niet voor elke wijziging een sessie of een editor nodig hebben.
@@ -702,4 +704,27 @@ De portfolio-manager is langs geweest, zie de vijfde ronde in `docs/PORTFOLIO.md
 
 ---
 
-Eerstvolgende vrije nummer: **PW-18**.
+## PW-18 Prijswacht: beeld zonder aftelling
+
+**Status:** gebouwd
+
+**Waarom.** De kaart toonde een maand na Black Friday nog "nog 50 dagen". Een beeld zonder
+aftelling stond sinds 2 december op `claude/pensive-hawking-vcjlai` en was nooit naar `main`
+gegaan.
+
+**Scope.** `prijswacht.webp`, de regel, de alt-tekst en de noscript-lijst. Het beeld komt van
+de echte frontend met een nagebootste API en voorbeeldprijzen, klok op 2 december. De regel
+zegt "Met voorbeeldprijzen in beeld", want "Het beeld is een ontwerp" klopt niet meer.
+
+**Acceptatiecriteria.**
+- Geen datum en geen aftelling op de kaart of in het beeld.
+- `node tools/check.mjs` en `node tools/test-admin.mjs` groen.
+
+**Afhankelijkheden.** Geen.
+
+**Test.** 29 december: `check.mjs` groen, `test-admin.mjs` 32 geslaagd, de galerij bekeken op
+1280px. Portfolio-manager: ONDER VOORWAARDEN, de "eerst"-punten zijn afgevinkt.
+
+---
+
+Eerstvolgende vrije nummer: **PW-19**.

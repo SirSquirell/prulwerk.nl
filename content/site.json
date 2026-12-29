@@ -41,14 +41,14 @@
     {
       "id": "prijswacht",
       "naam": "Prijswacht",
-      "regel": "Volgt prijzen bij winkels. Het beeld is een ontwerp.",
+      "regel": "Volgt prijzen bij winkels. Met voorbeeldprijzen in beeld.",
       "status": "op uitnodiging",
       "knop": "Inloggen",
       "url": "https://prijs.prulwerk.nl",
       "beeld": "prijswacht.webp",
       "b": 600,
       "h": 800,
-      "alt": "Ontwerp van Prijswacht met voorbeeldprijzen: een lijst met een aftelling naar Black Friday en per product de laagste prijs en de winkel."
+      "alt": "De lijst van Prijswacht met voorbeeldprijzen: per product de laagste prijs, de winkel en of de prijs deze week zakte, steeg of gelijk bleef."
     },
     {
       "id": "klantwerk-schoonmaak",

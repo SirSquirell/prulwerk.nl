@@ -17,18 +17,30 @@ voor een ander staat hier zonder naam.
 | Even Match | eigen | ONDER VOORWAARDEN: live nalopen | `evenmatch.prulwerk.nl` | footer, sinds 0.04.3 |
 | Asteria | eigen | ONDER VOORWAARDEN: live nalopen; bevestigen dat € 121.303,57 demogegevens zijn | `asteria.prulwerk.nl` | wordmark in de kop, ook in de handleiding |
 | Leto | eigen | ONDER VOORWAARDEN: "eerst" afgevinkt; live nalopen en opnieuw langs als de API-voorwaarden beantwoord zijn | `leto.prulwerk.nl`, knop naar de demo | wordmark in de kop en footer |
-| Prijswacht | eigen | ONDER VOORWAARDEN, 21 dec 2026: wijziging a gedaan; het beeld met aftelling en winkelnamen is op 21 dec aanvaard door Mathijs | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
+| Prijswacht | eigen | ONDER VOORWAARDEN, 29 dec 2026: nieuw beeld zonder aftelling; nagaan of de Worker nog verzamelt; live nalopen | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
 | Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: "eerst" afgevinkt; opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
 | Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 21 dec 2026: "eerst" afgevinkt; opnieuw langs bij een download en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
 | Notch PoC | eigen | BLOKKEREN als eigen kaart, 5 dec 2026; de zin op de kaart van Tokenburner 4000 is vervallen met de nieuwe huisstijl | geen | geen |
 | Admin (`/admin/`) | beheer, geen kaart | ONDER VOORWAARDEN, 21 dec 2026: mag mee, met later-punten | geen, `noindex` | geen |
 
-De agent is vijf keer langs geweest: twee keer op 11 november, één keer op 12 november, na
+De agent is zes keer langs geweest: twee keer op 11 november, één keer op 12 november, na
 het nieuwe ontwerp (PW-13), op 21 december na de nieuwe huisstijl (PW-15) en op 28 december bij de nieuwe beelden
-(PW-17). Telkens op de
+(PW-17) en op 29 december bij het nieuwe beeld van Prijswacht (PW-18). Telkens op de
 repo's van de projecten. De live adressen waren vanuit de sessie niet bereikbaar, dus punt 1
 en 2 zijn nergens live gezien.
 `tools/check.mjs` is door de bouwende sessie gedraaid en groen (punt 7).
+
+## Zesde ronde, 29 december: het beeld van Prijswacht (PW-18)
+
+Oordeel van de agent: ONDER VOORWAARDEN, niets blokkeert. Beeld, regel en alt-tekst passen bij
+de frontend in de repo.
+
+- [x] **Eerst:** `node tools/check.mjs` groen, register en story in dezelfde commit.
+- [ ] Nagaan of de Worker nog verzamelt; zo niet, dan moet "Volgt" weg.
+- [ ] Nagaan of MediaMarkt echt gevolgd wordt; zo niet, dan een beeld zonder die winkel.
+- [ ] Link en inlogscherm live nalopen.
+- Ook in dit beeld staan winkel- en merknamen (Coolblue, MediaMarkt). De agent leest het
+  besluit van 21 december door naar dit beeld; een nieuw akkoord is dat niet.
 
 ## Vijfde ronde, 28 december: nieuwe beelden (PW-17)
 
@@ -110,9 +122,8 @@ vindbaar maakt (punt 10).
   nog" zijn geschrapt; de kaart noemt geen winkels meer. In de schermafdruk staat een
   regel "laagst bij bol": die valt op elke breedte buiten de uitsnede (nagemeten door de
   bouwende sessie).
-- [ ] Uiterlijk 27 november 2026 opnieuw langs. De alinea zegt dat het oordeel over Black
-  Friday-kortingen nog komt en de schermafdruk telt af naar 27 november; daarna klopt geen
-  van beide.
+- [x] Uiterlijk 27 november 2026 opnieuw langs: gebeurd op 29 december (PW-18). Aftelling en
+  Black Friday-tekst staan niet meer op de kaart.
 - Niet nagegaan: of de Worker nog verzamelt. "Volgt de prijs" staat in de tegenwoordige
   tijd.
 - [ ] Live nalopen (punt 1 en 2).
