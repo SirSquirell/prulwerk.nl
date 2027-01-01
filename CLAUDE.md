@@ -17,6 +17,7 @@ leto.webp             schermafdruk voor de Leto-kaart, 600px breed, demo op gege
 prijswacht.webp       schermafdruk voor de Prijswacht-kaart, 600px breed, echte frontend met voorbeeldprijzen
 klantwerk.webp        schermafdruk voor de kaart Klantwerk: schoonmaak, 600px breed, zonder naam, regio en prijzen
 tokenburner.webp      schermafdruk voor de Tokenburner-kaart, 600px breed
+penalty.webp          het voorbeeldbord voor de Penalty Trader-kaart, 600px breed, verzonnen spelers
 <id>-<tijdstempel>.webp   beelden die de admin heeft geüpload, in de root
 grogg.webp            Grogg boven in de pagina, 343 x 264, transparant
 fonts/                Plus Jakarta Sans (variabel 200 tot 800, latin-subset)
@@ -66,7 +67,7 @@ oude iconenset en bleven ongewijzigd. `og.png` is op 21 december opnieuw gemaakt
 Bovenaan staat Grogg met een tekstballon met de kop. De projecten staan als fotogalerij met
 ritme (`planRows` in `site.js`): eerst twee naast elkaar (7 : 5, beeld 4:3 en 1:1), dan drie
 staand (3:4), en zo verder. Blijft er van een rij minder over: één wordt een brede band
-(beeld links ca. 40%), twee een paar, drie een rij van drie. Zes projecten geven 2, 3, 1.
+(beeld links ca. 40%), twee een paar, drie een rij van drie. Zeven projecten geven 2, 3, 2.
 Op telefoonbreedte (tot 720px) stapelt alles. Per project staat er alleen het beeld, de
 naam, één regel, eventueel één statuswoord als pil, en hoogstens één knop.
 
@@ -124,6 +125,7 @@ wijziging aan deze site of de andere beelden nog kloppen.
 | `asteria.webp` | 29 dec 2026 | versie 0.75.0, groene stijl, demogegevens |
 | `leto.webp` | 29 dec 2026 | groene stijl (US-158), demogegevens |
 | `prijswacht.webp` | 29 dec 2026 | groene stijl, echte frontend, nagebootste API, voorbeeldprijzen |
+| `penalty.webp` | 1 jan 2027 | het scorebord met verzonnen spelers |
 | `klantwerk.webp` | 11 nov 2026 | niet vergeleken, de repo van de klant is privé |
 
 **De regel over de portfolio-manager blijft gelden voor elk nieuw project en elke nieuwe
@@ -184,6 +186,7 @@ Geen deploy-workflow; de root wordt rechtstreeks geserveerd.
 | `leto.prulwerk.nl` | `SirSquirell/leto.prulwerk.nl` (de extensie zelf staat in `SirSquirell/Trading212helper`, privé) |
 | `prijs.prulwerk.nl` | `SirSquirell/prijs.prulwerk.nl` (frontend in de root, Worker in `worker/`) |
 | `tokenburner.prulwerk.nl` | `SirSquirell/tokenburner.prulwerk.nl` |
+| `penalty.prulwerk.nl` | Cloudflare Worker `penalty-prulwerk`, geen Pages |
 
 ### Wat je niet doet
 

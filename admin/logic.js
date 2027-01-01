@@ -22,7 +22,7 @@
   // Beelden die door de admin zijn geplaatst eindigen op -<cijfers>.webp (of .jpg bij de JPEG-terugval).
   var ADMIN_IMAGE_RE = /-\d+\.(webp|jpg)$/;
   // Wat er al was, en wat de admin dus nooit verwijdert, wat er ook in site.json staat.
-  var PROTECTED = ['asteria.webp', 'evenmatch.webp', 'leto.webp', 'prijswacht.webp', 'klantwerk.webp', 'tokenburner.webp', 'grogg.webp', 'og.png'];
+  var PROTECTED = ['asteria.webp', 'evenmatch.webp', 'leto.webp', 'prijswacht.webp', 'klantwerk.webp', 'tokenburner.webp', 'penalty.webp', 'grogg.webp', 'og.png'];
   var ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
   // ---- id's -------------------------------------------------------------------

@@ -73,6 +73,18 @@
       "b": 600,
       "h": 450,
       "alt": "De pagina van Tokenburner 4000: Je bureaumaatje doet mee, met Grogg, een oranje blokjesfiguur met twee ogen."
+    },
+    {
+      "id": "penalty",
+      "naam": "De Penalty Trader",
+      "regel": "Discord-bot voor straffen en een beursspel onder vrienden.",
+      "status": "besloten",
+      "knop": "Bekijk",
+      "url": "https://penalty.prulwerk.nl",
+      "beeld": "penalty.webp",
+      "b": 600,
+      "h": 600,
+      "alt": "Het scorebord van De Penalty Trader met verzonnen spelers: per speler een plaats, drie aandelen met hun rendement en het totaal, met Beurskees bovenaan op 24,31 procent."
     }
   ]
 }

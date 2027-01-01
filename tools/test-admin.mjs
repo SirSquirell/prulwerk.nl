@@ -39,8 +39,8 @@ function webpSize(buf) {
   throw new Error('onbekend webp: ' + t);
 }
 
-await test('site.json: zes projecten, geldig volgens de eigen validatie', () => {
-  assert.equal(siteJson.projecten.length, 6);
+await test('site.json: zeven projecten, geldig volgens de eigen validatie', () => {
+  assert.equal(siteJson.projecten.length, 7);
   const v = L.validateSite(siteJson);
   assert.equal(v.ok, true, JSON.stringify(v));
   v.projecten.forEach((r) => assert.deepEqual(r.warnings, {}));
@@ -51,10 +51,10 @@ await test('site.json: elk beeld bestaat en b en h kloppen met het bestand', () 
     assert.deepEqual([p.b, p.h], [w, h], p.beeld);
   }
 });
-await test('site.json: de zes doel-urls zijn de bestaande', () => {
+await test('site.json: de zeven doel-urls zijn de bestaande', () => {
   assert.deepEqual(siteJson.projecten.map((p) => p.url), [
     'https://asteria.prulwerk.nl', 'https://evenmatch.prulwerk.nl', 'https://leto.prulwerk.nl/demo/',
-    'https://prijs.prulwerk.nl', '', 'https://tokenburner.prulwerk.nl']);
+    'https://prijs.prulwerk.nl', '', 'https://tokenburner.prulwerk.nl', 'https://penalty.prulwerk.nl']);
 });
 await test('geen innerHTML, insertAdjacentHTML of document.write in site.js, index.html en admin', () => {
   for (const f of ['site.js', 'index.html', 'admin/index.html', 'admin/logic.js']) {
@@ -161,7 +161,7 @@ await test('tree: een oorspronkelijk beeld wordt nooit verwijderd', () => {
   assert.deepEqual(plan.uploads, ['asteria-1700000000000.webp']);
   assert.deepEqual(plan.deletes, []);
   // en ook niet als een project weg is
-  const nw2 = clone(siteJson); nw2.projecten.splice(0, 6);
+  const nw2 = clone(siteJson); nw2.projecten.splice(0, 7);
   assert.deepEqual(L.planSave(old, nw2, {}).deletes, []);
   // en ook niet als een naam zich als admin-upload voordoet maar beschermd is
   assert.equal(L.isAdminUpload('grogg.webp'), false);
@@ -312,7 +312,7 @@ await test('laden: leest site.json van main met de sha van het bestand en de kop
   const gh = fakeGitHub();
   const r = await L.loadSite(gh.fn, TOKEN);
   assert.equal(r.fileSha, 'f1'); assert.equal(r.headSha, 'h1');
-  assert.equal(r.data.projecten.length, 6);
+  assert.equal(r.data.projecten.length, 7);
   assert.ok(gh.calls[1].path.includes('ref=h1'));
 });
 

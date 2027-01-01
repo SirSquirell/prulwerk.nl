@@ -744,4 +744,17 @@ adressen en een echte telefoon.
 
 ---
 
-Eerstvolgende vrije nummer: **PW-20**.
+## PW-20 Kaart voor De Penalty Trader
+
+**Waarom.** Mathijs wilde op 1 januari 2027 dat de bot op de voorpagina staat.
+
+**Scope.** Een kaart met het voorbeeldbord, status "besloten" en een knop naar
+`penalty.prulwerk.nl`. De site zelf blijft noindex.
+
+**Besloten.** De blokkade op punt 3 en 10 is door Mathijs opgeheven, zie `docs/PORTFOLIO.md`.
+
+**Test.** `check.mjs` en `test-admin.mjs` groen, galerij bekeken op 1280 en 390px.
+
+---
+
+Eerstvolgende vrije nummer: **PW-21**.

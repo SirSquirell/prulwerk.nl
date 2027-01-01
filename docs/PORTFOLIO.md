@@ -20,6 +20,7 @@ voor een ander staat hier zonder naam.
 | Prijswacht | eigen | ONDER VOORWAARDEN, 29 dec 2026: er komen geen prijzen binnen en de kaart zegt dat; weg als dat op 31 jan 2027 nog zo is, Mathijs beslist; live nalopen | `prijs.prulwerk.nl` (inlogscherm), knop Inloggen | wordmark rechtsboven |
 | Klantwerk: schoonmaak | voor een ander, anoniem | ONDER VOORWAARDEN: "eerst" afgevinkt; opnieuw langs zodra de site live gaat | geen | geen, hoort ook niet op de echte site (punt 9) |
 | Tokenburner 4000 | eigen | ONDER VOORWAARDEN, 21 dec 2026: "eerst" afgevinkt; opnieuw langs bij een download en uiterlijk 31 jan 2027 | `tokenburner.prulwerk.nl` | wordmark in de kop, knop en footer |
+| De Penalty Trader | eigen, voor een vriendengroep | BLOKKEREN op punt 3 en 10, door Mathijs opgeheven op 1 jan 2027 | `penalty.prulwerk.nl` | footer |
 | Notch PoC | eigen | BLOKKEREN als eigen kaart, 5 dec 2026; de zin op de kaart van Tokenburner 4000 is vervallen met de nieuwe huisstijl | geen | geen |
 | Admin (`/admin/`) | beheer, geen kaart | ONDER VOORWAARDEN, 21 dec 2026: mag mee, met later-punten | geen, `noindex` | geen |
 
@@ -29,6 +30,16 @@ het nieuwe ontwerp (PW-13), op 21 december na de nieuwe huisstijl (PW-15) en op 
 repo's van de projecten. De live adressen waren vanuit de sessie niet bereikbaar, dus punt 1
 en 2 zijn nergens live gezien.
 `tools/check.mjs` is door de bouwende sessie gedraaid en groen (punt 7).
+
+## Negende ronde, 1 januari 2027: De Penalty Trader (PW-20)
+
+Langsgelopen door de bouwende sessie, dus geen onafhankelijk oordeel: BLOKKEREN. De bot werkt
+alleen in één besloten server (punt 3) en de site staat op noindex (punt 10). Mathijs kreeg die
+twee bezwaren te zien en hief de blokkade op 1 januari 2027 op.
+
+- [x] **Eerst:** de kaart zegt "besloten", het beeld heeft verzonnen spelers.
+- [x] **Eerst:** de site opent zonder account en blijft noindex.
+- Het klassement op het doel toont weergavenamen en picks van de spelers, zonder profielfoto's.
 
 ## Zevende ronde, 29 december: de groene beelden (PW-19)
 
